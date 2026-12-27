@@ -1,0 +1,380 @@
+{
+  "dry_run": false,
+  "overall": {
+    "mean": 0.529,
+    "n": 20,
+    "ci95": [
+      0.35,
+      0.7126
+    ],
+    "ci_method": "bootstrap"
+  },
+  "categories": {
+    "code-switching": {
+      "mean": 0.1332,
+      "n": 2,
+      "ci95": [
+        0.0889,
+        0.1775
+      ],
+      "ci_method": "bootstrap"
+    },
+    "instruction": {
+      "mean": 1.0,
+      "n": 3,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    "proverbs": {
+      "mean": 0.3607,
+      "n": 3,
+      "ci95": [
+        0.0324,
+        1.0
+      ],
+      "ci_method": "bootstrap"
+    },
+    "qa": {
+      "mean": 0.3333,
+      "n": 3,
+      "ci95": [
+        0.0615,
+        0.7923
+      ],
+      "ci_method": "wilson"
+    },
+    "reasoning": {
+      "mean": 1.0,
+      "n": 3,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "ci_method": "wilson"
+    },
+    "summarization": {
+      "mean": 0.4683,
+      "n": 3,
+      "ci95": [
+        0.2515,
+        0.7002
+      ],
+      "ci_method": "bootstrap"
+    },
+    "translation": {
+      "mean": 0.2752,
+      "n": 3,
+      "ci95": [
+        0.1032,
+        0.4722
+      ],
+      "ci_method": "bootstrap"
+    }
+  },
+  "format_failures": 2,
+  "missing": [],
+  "tasks": [
+    {
+      "id": "tr-001",
+      "category": "translation",
+      "score": 0.4722,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.4722,
+      "checks": {},
+      "format_failure": false
+    },
+    {
+      "id": "tr-002",
+      "category": "translation",
+      "score": 0.1032,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.1032,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "tr-003",
+      "category": "translation",
+      "score": 0.2503,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.2503,
+      "checks": {},
+      "format_failure": false
+    },
+    {
+      "id": "qa-001",
+      "category": "qa",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.3525,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "qa-002",
+      "category": "qa",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.215,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "qa-003",
+      "category": "qa",
+      "score": 1.0,
+      "scorer": "exact_match",
+      "exact_match": 1.0,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "sum-001",
+      "category": "summarization",
+      "score": 0.7002,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.7002,
+      "checks": {
+        "max_sentences": true,
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "sum-002",
+      "category": "summarization",
+      "score": 0.2515,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.5031,
+      "checks": {
+        "max_sentences": false,
+        "amharic_only": true
+      },
+      "format_failure": true
+    },
+    {
+      "id": "sum-003",
+      "category": "summarization",
+      "score": 0.4532,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.4532,
+      "checks": {
+        "max_sentences": true,
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "prov-001",
+      "category": "proverbs",
+      "score": 0.0324,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0324,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "prov-002",
+      "category": "proverbs",
+      "score": 0.0496,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0496,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "prov-003",
+      "category": "proverbs",
+      "score": 1.0,
+      "scorer": "exact_match",
+      "exact_match": 1.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "mcq": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "rea-001",
+      "category": "reasoning",
+      "score": 1.0,
+      "scorer": "numeric_match",
+      "exact_match": 1.0,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "rea-002",
+      "category": "reasoning",
+      "score": 1.0,
+      "scorer": "numeric_match",
+      "exact_match": 1.0,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "rea-003",
+      "category": "reasoning",
+      "score": 1.0,
+      "scorer": "numeric_match",
+      "exact_match": 1.0,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "ins-001",
+      "category": "instruction",
+      "score": 1.0,
+      "scorer": "exact_match",
+      "exact_match": 1.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "repetition": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "ins-002",
+      "category": "instruction",
+      "score": 1.0,
+      "scorer": "exact_match",
+      "exact_match": 1.0,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "sorted_desc": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "ins-003",
+      "category": "instruction",
+      "score": 1.0,
+      "scorer": "exact_match",
+      "exact_match": 1.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 1.0,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "cs-001",
+      "category": "code-switching",
+      "score": 0.1775,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.1775,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "cs-002",
+      "category": "code-switching",
+      "score": 0.0889,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.1779,
+      "checks": {
+        "max_sentences": true,
+        "amharic_only": false
+      },
+      "format_failure": true
+    }
+  ],
+  "manifest": {
+    "manifest_version": 1,
+    "eval_engine_version": "2.0.0",
+    "scorer_version": "1.0.0",
+    "started_utc": "2026-12-27T11:47:36.370512Z",
+    "finished_utc": "2026-12-27T11:47:36.402515Z",
+    "finished_eat": "2026-12-27T14:47:36.402515+03:00",
+    "dataset": {
+      "path": "/home/hatch/workspace/amhariceval/repo/data/dev.jsonl",
+      "sha256": "9afc30f2fa9eaa345c525fd18f5ad27e870099f8b9d5d8b8a554dc77c4b7d486",
+      "bytes": 11513,
+      "n_tasks": 20
+    },
+    "predictions": {
+      "path": "results/gemini-3.5-flash-lite-predictions.jsonl",
+      "sha256": "350de7d14c1ad99ce287212dac96374a12eec72e6e2a79b7daed99d8725290a4"
+    },
+    "code_files_sha256": {
+      "run_eval.py": "28c77aecefdee2119f9d287884fdb79bc4b9c62c413930f2b5111a5f63c29677",
+      "scorers.py": "f717a8654adbec211701813f3066333a12641cf35c7c5be5d1f8b1e67d6eab6d",
+      "providers.py": "e1c0f86ffe356d6061160a9a7b77ed9e06979138d47a561c801fa57e914c43ab",
+      "judge.py": "b2eb0172bbfebb015134ecaa3613d9aee44fd242a45e383923ce8c56ce23fade",
+      "contamination.py": "95cc927f3ad6a65f2be9c39e9109175e55a9b29764564712a26a8b2619a51789"
+    },
+    "config": {
+      "mode": "predictions",
+      "provider": null,
+      "model": null,
+      "temperature": null,
+      "judge_provider": null,
+      "judge_model": null,
+      "judge_overrides": false,
+      "contamination_check": false,
+      "heldout_supplied": false,
+      "canary_supplied": false
+    },
+    "python_version": "3.12.3",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39"
+  }
+}
