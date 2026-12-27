@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amharic-eval"
+version = "0.1.0"
+description = "AmharicEval: measuring how well AI actually understands Amharic (open pilot benchmark, stdlib-only scoring)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT (code) / CC-BY-4.0 (data)" }
+authors = [{ name = "Ananya Derjew Zewudie" }]
+keywords = ["Amharic", "LLM evaluation", "benchmark", "low-resource languages", "Ethiopia"]
+dependencies = []
+
+[tool.setuptools]
+py-modules = []

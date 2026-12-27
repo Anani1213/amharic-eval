@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The original dataset tasks in data/ (task wording, prompts, gold answers,
+and acceptable answers written for AmharicEval) are licensed under the
+Creative Commons Attribution 4.0 International License:
+https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt the dataset, including commercially, provided you
+give appropriate credit to AmharicEval / Ananya Derjew Zewudie, link to the
+license, and indicate if changes were made.
+
+Note: traditional Amharic proverbs themselves are part of shared cultural
+heritage; this license covers only the original task wording, prompts, and
+gold explanations written for this dataset. Each task records its source
+in its "source" field.

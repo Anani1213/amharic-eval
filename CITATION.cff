@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use AmharicEval, please cite it as below."
+title: "AmharicEval: Measuring how well AI actually understands Amharic"
+version: 0.1.0
+date-released: 2026-12-27
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - name: "Ananya Derjew Zewudie"
+    affiliation: "Motta General Secondary School, Ethiopia"
+abstract: >-
+  AmharicEval is an open pilot evaluation of large language models in
+  Amharic, covering translation, QA, summarization, proverbs, reasoning,
+  instruction following, and code-switching, with fresh native-written tasks
+  and open scoring code. AmharicEval v0.1 comprises 160 planned tasks in
+  total: 20 public development tasks and 140 held-out test tasks that are
+  not yet public. Code is MIT-licensed; original data is CC BY 4.0.
+keywords:
+  - Amharic
+  - LLM evaluation
+  - benchmark
+  - low-resource languages
+  - Ethiopia

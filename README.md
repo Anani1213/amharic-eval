@@ -1,0 +1,166 @@
+# AmharicEval
+
+**Measuring how well AI actually understands Amharic.**
+**AI አማርኛን በእርግጥ ምን ያህል እንደሚረዳ መለካት።**
+
+![Status: pilot](https://img.shields.io/badge/status-pilot%20v0.1-amber)
+![Python: 3.10+ stdlib only](https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-blue)
+![Code license: MIT](https://img.shields.io/badge/code%20license-MIT-green)
+![Data license: CC BY 4.0](https://img.shields.io/badge/data%20license-CC%20BY%204.0-green)
+
+AmharicEval is a small, open evaluation pilot for large language models in
+Amharic. It asks a simple question: when a model answers in Amharic, does it
+actually understand the language — its proverbs (ምሳሌያዊ አነጋገሮች), respect
+forms, everyday reasoning (አመክንዮ), and code-switching (የቋንቋ መቀላቀል) — or is
+it only producing fluent-looking text?
+
+## Status: pilot (v0.1)
+
+AmharicEval v0.1 comprises 160 planned tasks in total: 20 public development
+tasks and 140 held-out test tasks that are not yet public.
+
+This is a **pilot**, not a finished benchmark. The 20 public dev tasks exist
+so anyone can inspect the format, scoring, and methodology. **No model
+rankings are published yet**, and scores from the dev set alone must never be
+quoted as a ranking.
+
+## Results
+
+| Model | Provider | Score | 95% CI | n | Date |
+|---|---|---|---|---|---|
+| _No results yet — pilot in preparation_ | | | | | |
+
+Results will be published here and on the leaderboard site only after
+held-out runs with recorded model IDs, prompts, and raw outputs.
+
+## Why
+
+Amharic is one of Ethiopia's most widely spoken languages, yet most AI
+evaluation happens in English. A model can score well on English tests and
+still mistranslate a proverb, misuse a respect form, or fail a simple
+reasoning question asked in Amharic. AmharicEval measures that gap directly,
+with tasks written fresh in Amharic rather than translated from English.
+
+## Categories
+
+| Category | Amharic | What it tests | Dev tasks |
+|---|---|---|---|
+| Translation | ትርጉም | Amharic ↔ English meaning, register, terminology | 3 |
+| QA | ጥያቄና መልስ | Short factual and reading-comprehension answers | 3 |
+| Summarization | ማጠቃለያ | Faithful one-sentence summaries | 3 |
+| Proverbs | ምሳሌያዊ አነጋገሮች | Meaning of proverbs and idioms | 3 |
+| Reasoning | አመክንዮ | Everyday math and logic asked in Amharic | 3 |
+| Instruction | መመሪያ መከተል | Explicit format/length/language instructions | 3 |
+| Code-switching | የቋንቋ መቀላቀል | Mixed Amharic/English, transliterated Amharic | 2 |
+
+## Example task
+
+```json
+{"id": "rea-003", "category": "reasoning", "difficulty": "medium",
+ "prompt": "አንድ ባቡር በሰዓት 60 ኪሎ ሜትር ይሄዳል። 150 ኪሎ ሜትር ለመሄድ ስንት ሰዓት ይወስድበታል? ቁጥሩን ብቻ ጻፍ።",
+ "gold": "2.5", "acceptable_answers": ["ሁለት ነጥብ አምስት"]}
+```
+
+The numeric scorer parses the final number, so `2.5`, `2.50`, and
+`ሁለት ነጥብ አምስት` all pass — and `25` correctly fails.
+
+## Quick start
+
+```bash
+python3 scripts/validate_data.py          # validate the dev dataset
+python3 eval/run_eval.py --dry-run        # sanity check (gold vs. gold)
+python3 -m unittest discover -s tests -v  # run tests
+```
+
+Python 3.10+ standard library only — no dependencies.
+
+## Evaluate your model
+
+1. Run your model on each `prompt` in `data/dev.jsonl` (zero-shot).
+2. Save predictions as JSONL: `{"id": "rea-003", "prediction": "2.5"}`.
+3. Score them:
+
+```bash
+python3 eval/run_eval.py --predictions preds.jsonl --json results.json
+```
+
+You will get per-category means with 95% confidence intervals (Wilson for
+binary scores, bootstrap otherwise), format-failure counts, and per-task
+detail. Dev-set numbers are for format checking, not ranking claims.
+
+## Related work
+
+AmharicEval is **not** the first Amharic or Ethiopian-language benchmark, and
+does not claim to be. It builds on and cites prior work including:
+
+- **EthioNLP / EthioLLM and EthioBenchmark** — multilingual models and
+  benchmark datasets for five Ethiopian languages
+  ([paper](https://arxiv.org/html/2403.13737),
+  [code](https://github.com/EthioNLP/EthioLLM)).
+- **ProverbEval** — LLM evaluation on proverbs in Amharic, Afaan Oromo,
+  Tigrinya, Ge'ez, and English
+  ([paper](https://arxiv.org/pdf/2411.05049),
+  [code](https://github.com/EthioNLP/EthioProverbEval)).
+- Related multilingual work includes AfroBench
+  ([paper](https://arxiv.org/html/2311.07978v5)), IrokoBench, Belebele,
+  and FLORES.
+
+AmharicEval's narrow contribution is a small, fresh, native-written task set
+focused on everyday Amharic understanding, with fully open scoring code and
+honest pilot labeling.
+
+## Methodology and limitations
+
+- [docs/methodology.md](docs/methodology.md) — scoring, prompts, reproducibility.
+- [docs/limitations.md](docs/limitations.md) — what this pilot cannot claim.
+- [data/datasheet.md](data/datasheet.md) — dataset documentation.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to propose tasks or fixes.
+- [CHANGELOG.md](CHANGELOG.md) — version history.
+
+## Roadmap
+
+- **v0.1 (now):** 20 public dev tasks, open scoring, leaderboard site.
+- **v0.2:** held-out set finalized (140 tasks), hash published before runs,
+  first model results with raw outputs.
+- **v1.0:** two native reviewers per task, human rubric evaluation on a
+  sample, error taxonomy report, rotating held-out tasks.
+
+## Citation
+
+```bibtex
+@misc{zewudie2026amhariceval,
+  author       = {Ananya Derjew Zewudie},
+  title        = {AmharicEval: Measuring how well AI actually understands Amharic},
+  year         = {2026},
+  version      = {0.1.0},
+  howpublished = {Open pilot benchmark}
+}
+```
+
+See [CITATION.cff](CITATION.cff) for machine-readable citation metadata.
+
+## License
+
+Code: [MIT](LICENSE). Original dataset tasks: [CC BY 4.0](LICENSE-DATA).
+Traditional proverbs are shared cultural heritage; the data license covers
+the original task wording, prompts, and gold explanations.
+
+## About and contact
+
+Built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia,
+building software phone-only.
+
+> “My power is built, not inherited.”
+> «ኃይሌን የምሠራው እንጂ የምወርሰው አይደለም።»
+
+Contact: GitHub [@Anani1213](https://github.com/Anani1213) — issues and
+feedback are welcome once the repository is public.
+
+## በአማርኛ በአጭሩ
+
+AmharicEval የAI ሞዴሎች አማርኛን በእርግጥ ምን ያህል እንደሚረዱ የሚለካ ክፍት የሙከራ
+benchmark ነው። AmharicEval v0.1 comprises 160 planned tasks in total: 20
+public development tasks and 140 held-out test tasks that are not yet public.
+ጥያቄዎቹ ከእንግሊዝኛ ሳይተረጎሙ በአማርኛ አዲስ የተጻፉ ናቸው፤ ትርጉም፣ ጥያቄና መልስ፣
+ማጠቃለያ፣ ምሳሌያዊ አነጋገሮች፣ አመክንዮ፣ መመሪያ መከተል እና የቋንቋ መቀላቀልን ይፈትናሉ።
+ገና የሞዴል ደረጃ አልታተመም፤ የ20ቱ የልምምድ ጥያቄዎች ውጤት ለደረጃ መጥቀስ አይገባም።
