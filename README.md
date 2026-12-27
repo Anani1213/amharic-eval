@@ -176,11 +176,9 @@ the original task wording, prompts, and gold explanations.
 
 ## About and contact
 
-Built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia,
-building software phone-only.
+Built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia.
 
 > “My power is built, not inherited.”
-> «ኃይሌን የምሠራው እንጂ የምወርሰው አይደለም።»
 
 Contact: GitHub [@Anani1213](https://github.com/Anani1213) — issues and
 feedback are welcome once the repository is public.
