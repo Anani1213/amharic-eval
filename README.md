@@ -32,6 +32,7 @@ dev set alone must never be quoted as a ranking.
 | Model | Provider | Score | 95% CI | n | Date |
 |---|---|---|---|---|---|
 | Muse Spark 1.3 (dev pilot) | Meta | 0.883 | [0.792, 0.960] | 20 | 2026-12-27 |
+| Gemini 3.5 Flash-Lite (dev pilot) | Google | 0.529 | [0.350, 0.713] | 20 | 2026-12-27 |
 
 Wave-1 pilot on the 20 public dev tasks only — **not a ranking**. Raw
 outputs and the full run record are in [`results/`](results/WAVE1.md).
