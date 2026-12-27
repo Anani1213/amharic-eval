@@ -17,6 +17,9 @@ import re
 import unicodedata
 from collections import Counter
 
+# Bump on any scoring-behaviour change; recorded in run manifests.
+SCORER_VERSION = "1.0.0"
+
 _PUNCT = "።፣፤፥፦፧፨.,!?;:\"'«»()[]{}-–—/\\|"
 
 # Homophone fidel series -> canonical series (same vowel order).
@@ -364,6 +367,14 @@ CATEGORY_SCORERS = {
     "reasoning": "numeric_match",
     "instruction": "exact_match",
     "code-switching": "char_ngram_f1",
+    # Held-out expansion categories (v0.2, private set)
+    "dialect-register": "char_ngram_f1",
+    "fidel-orthography": "exact_match",
+    "math-word": "numeric_match",
+    "cultural-reasoning": "char_ngram_f1",
+    "safety-refusal": "char_ngram_f1",
+    "long-context": "exact_match",
+    "transliteration-robustness": "char_ngram_f1",
 }
 
 
