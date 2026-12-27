@@ -39,21 +39,40 @@ Implemented in `eval/scorers.py`, standard library only:
 - **Confidence intervals** — Wilson interval for binary scores,
   deterministic bootstrap (seed fixed) for continuous scores, both at 95%.
 
-## Scoring (planned human evaluation)
+## Model runners (implemented, not yet used for headline runs)
+
+`eval/providers.py` (standard library only) runs prompts through
+OpenRouter, HuggingFace Inference, Google Gemini, or Groq. API keys are
+read only from environment variables and are never printed, logged, or
+written to results. Temperature defaults to 0; failed calls retry with
+exponential backoff; every call records provider, requested and returned
+model ID, date, latency, attempt count, and raw output. A dry-run/mock
+mode exercises the whole pipeline with no network and no key. As of this
+writing the adapters are unit-tested against mocked transports only —
+no headline run has been executed through them yet, and provider model
+IDs/limits still need verification on the day of any real run.
+
+## Scoring (rubric: judge automation implemented, human evaluation planned)
 
 - Open generation: blind pairwise comparison plus rubric by two native
   raters, a third adjudicating; Cohen's kappa reported; raters calibrated
   on gold examples. Not yet run.
 - Rubric (0–4 anchored): accuracy 35, fluency/grammar/fidel 20, instruction
   following 15, culture/context 15, completeness 10, safety 5. A critical
-  error caps the score.
+  error caps the score (implemented cap: weighted total at most 40/100).
 - Translation rubric: adequacy 40, fluency 30, terminology 15,
-  register/culture 15.
+  register/culture 15. Not implemented.
 - An LLM judge may pre-screen only, from a different model family than the
   one evaluated; it never replaces human judgment for headline scores.
+  The automation for this pre-screen is implemented in `eval/judge.py`:
+  one fixed judge prompt, structured-JSON verdict parsing with a regex
+  fallback and explicit parse failures (never an invented score), and
+  human-override files that always win over the judge, with the original
+  verdict kept for audit. No judge run on real model output has been
+  published yet, and judge–human agreement is unmeasured.
 - Full chrF++ and BLEU for translation are planned for v1.
 
-## Contamination control (planned)
+## Contamination control (checker implemented, held-out process planned)
 
 - Headline scores will come from the held-out set; public benchmarks are
   sanity checks only.
@@ -62,17 +81,32 @@ Implemented in `eval/scorers.py`, standard library only:
   headline runs so the held-out set can be verified later. This has not
   happened yet.
 - A canary string is planned for held-out releases to detect training
-  contamination. It is not yet in place.
+  contamination. It is not yet embedded in any release. The checker for
+  it is implemented: `eval/contamination.py` flags exact duplicates,
+  near duplicates, and word n-gram overlap of model outputs or proposed
+  prompts against the dev set, an optional held-out set, and a supplied
+  canary. Reports contain counts and opaque reference ids only, never
+  reference text, so checking against held-out material cannot leak it.
+  Surface overlap only — absence of flags does not prove a model never
+  saw paraphrased material.
 - Tasks use fresh names and numbers.
 
 ## Reproducibility
 
-Every headline run will record: dataset version and hash, full prompt,
-temperature (0 for headline runs), date (EAT), provider, exact model ID,
-raw outputs, scoring code version, failures and retries. A subset will be
-repeated 3× to estimate variance. The protocol will be fixed before
-headline runs; changes will go in the changelog. None of this has been
-executed yet — v0.1 publishes format and scoring only.
+Implemented: every `eval/run_eval.py` run emits a `manifest.json`
+(relocatable with `--manifest`, skippable with `--no-manifest`, and
+embedded in the `--json` summary) recording the dataset hash and size,
+predictions hash, scorer and eval-engine versions, SHA-256 hashes of
+the eval code files (no git checkout required), the run config
+(provider, exact model ID, temperature — never any API key), and UTC
+and EAT timestamps. Provider runs additionally save per-call records
+with raw outputs, latency, failures, and retries.
+
+Still planned: repeating a subset 3× to estimate variance, publishing
+the held-out dataset hash before headline runs, and fixing the full
+headline protocol (changes will go in the changelog). No headline run
+has been executed yet — v0.1 publishes format and scoring, and the
+engine above is tested infrastructure, not results.
 
 ## Leaderboard (planned)
 
