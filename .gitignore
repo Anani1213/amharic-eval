@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store
+# Held-out data must never be committed
+data/heldout*
+data/private/
+results/raw/
