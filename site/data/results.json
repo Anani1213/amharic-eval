@@ -2,7 +2,7 @@
   "version": "0.1.0",
   "status": "pilot-wave-1",
   "updated": "2026-12-27",
-  "note": "Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 140-task held-out set is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. One model evaluated; external free APIs were quota-blocked/no keys on 2026-12-27.",
+  "note": "Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 140-task held-out set is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. Two models evaluated.",
   "categories": [
     {
       "id": "translation",
@@ -129,6 +129,103 @@
       ],
       "n": 2,
       "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "translation",
+      "score": 0.2752,
+      "ci95": [
+        0.1032,
+        0.4722
+      ],
+      "n": 3,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "qa",
+      "score": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ],
+      "n": 3,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "summarization",
+      "score": 0.4683,
+      "ci95": [
+        0.2515,
+        0.7002
+      ],
+      "n": 3,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "proverbs",
+      "score": 0.3607,
+      "ci95": [
+        0.0324,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "reasoning",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "instruction",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "code-switching",
+      "score": 0.1332,
+      "ci95": [
+        0.0889,
+        0.1775
+      ],
+      "n": 2,
+      "date": "2026-12-27"
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "category": "overall",
+      "score": 0.529,
+      "ci95": [
+        0.35,
+        0.7126
+      ],
+      "n": 20,
+      "date": "2026-12-27",
+      "format_failures": 2
     }
   ]
 }
