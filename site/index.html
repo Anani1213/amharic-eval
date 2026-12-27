@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmharicEval — Measuring how well AI actually understands Amharic</title>
+<meta name="description" content="AmharicEval is an open pilot evaluation of AI models in Amharic: translation, QA, summarization, proverbs, reasoning, instruction following, and code-switching.">
+<meta property="og:title" content="AmharicEval">
+<meta property="og:description" content="Measuring how well AI actually understands Amharic. Open pilot benchmark: 20 public dev tasks, 140 held-out tasks planned.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f2a43">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <a class="brand" href="#leaderboard"><img src="favicon.svg" alt="" width="26" height="26"> AmharicEval</a>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-leaderboard" aria-controls="panel-leaderboard" aria-selected="true" data-tab="leaderboard" data-i18n="navLeaderboard">Leaderboard</button>
+    <button type="button" role="tab" id="tab-categories" aria-controls="panel-categories" aria-selected="false" tabindex="-1" data-tab="categories" data-i18n="navCategories">Categories</button>
+    <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about" data-i18n="navAbout">About</button>
+  </nav>
+  <span class="lang-toggle" role="group" aria-label="Language / ቋንቋ">
+    <button id="btn-en" class="active" type="button" aria-pressed="true">English</button>
+    <button id="btn-am" type="button" aria-pressed="false">አማርኛ</button>
+  </span>
+</header>
+
+<section class="hero" aria-label="AmharicEval">
+  <div class="hero-text">
+    <h1>AmharicEval <span class="status-badge" data-i18n="statusBadge">v0.1 pilot — no rankings yet</span></h1>
+    <p class="tagline" data-i18n="tagline">Measuring how well AI actually understands Amharic.</p>
+    <p class="status" data-i18n="status">20 public dev tasks are live for inspection; the 140-task held-out test set is in preparation. Dev scores must never be quoted as a ranking.</p>
+  </div>
+  <ul class="hero-stats">
+    <li><strong>20</strong><span data-i18n="statDev">public dev tasks</span></li>
+    <li><strong>140</strong><span data-i18n="statHeldout">held-out tasks planned</span></li>
+    <li><strong>7</strong><span data-i18n="statCategories">categories</span></li>
+    <li><strong>0</strong><span data-i18n="statRankings">rankings published</span></li>
+  </ul>
+</section>
+
+<main>
+  <section class="panel" id="panel-leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard" tabindex="0">
+    <div class="panel-head">
+      <h2 data-i18n="leaderboard">Leaderboard</h2>
+      <div class="chips" id="category-chips" role="group" aria-label="Category filter"></div>
+    </div>
+    <div id="leaderboard" aria-live="polite">
+      <p class="placeholder" data-i18n="loading">Loading…</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-categories" role="tabpanel" aria-labelledby="tab-categories" tabindex="0" hidden>
+    <h2 data-i18n="whatItTests">What it tests</h2>
+    <ul class="categories" id="category-list"></ul>
+    <p class="note" data-i18n="priorWork">Tasks are written fresh in Amharic, not translated from English. Prior work — EthioNLP, ProverbEval, EthioBenchmark — is cited in the repository; AmharicEval does not claim to be the first Amharic benchmark.</p>
+  </section>
+
+  <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
+    <h2 data-i18n="aboutTitle">About Ananya</h2>
+    <div class="about-grid">
+      <p data-i18n="aboutBody">AmharicEval is built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia, building software phone-only.</p>
+      <blockquote class="motto" data-i18n="motto">“My power is built, not inherited.”</blockquote>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>AmharicEval v0.1.0</span> ·
+  <a href="https://github.com/Anani1213">GitHub</a> ·
+  <span data-i18n="footerLicense">Code MIT · Data CC BY 4.0</span> ·
+  <span data-i18n="footerUpdated">Updated 27 December 2026</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
