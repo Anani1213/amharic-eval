@@ -16,6 +16,18 @@ jobs:
       - name: Validate dataset
         run: python3 scripts/validate_data.py
       - name: Dry-run evaluator
-        run: python3 eval/run_eval.py --dry-run
+        run: python3 eval/run_eval.py --dry-run --manifest /tmp/manifest.json
+      - name: Mock provider + judge + contamination (no network, no keys)
+        run: >-
+          python3 eval/run_eval.py --provider mock --model ci-demo
+          --judge-provider mock --check-contamination
+          --manifest /tmp/manifest.json --json /tmp/results.json
+      - name: Verify manifest hashes
+        run: >-
+          python3 -c "import json,hashlib,pathlib;
+          m=json.load(open('/tmp/manifest.json'));
+          assert m['dataset']['sha256']==hashlib.sha256(
+          pathlib.Path('data/dev.jsonl').read_bytes()).hexdigest();
+          assert all(m['code_files_sha256'].values())"
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
