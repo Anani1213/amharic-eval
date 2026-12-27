@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "status": "pilot",
+  "updated": "2026-12-27",
+  "note": "Pilot — results coming. No model rankings are published yet; the 20 public dev tasks are for format and scoring inspection only.",
+  "categories": [
+    {"id": "translation", "dev_tasks": 3},
+    {"id": "qa", "dev_tasks": 3},
+    {"id": "summarization", "dev_tasks": 3},
+    {"id": "proverbs", "dev_tasks": 3},
+    {"id": "reasoning", "dev_tasks": 3},
+    {"id": "instruction", "dev_tasks": 3},
+    {"id": "code-switching", "dev_tasks": 2}
+  ],
+  "results": []
+}
