@@ -16,22 +16,28 @@ it only producing fluent-looking text?
 
 ## Status: pilot (v0.1)
 
-AmharicEval v0.1 comprises 160 planned tasks in total: 20 public development
-tasks and 140 held-out test tasks that are not yet public.
+AmharicEval comprises 160 tasks in total: 20 public development tasks and
+140 held-out test tasks. The held-out set is built and kept private
+(hash-committed, canary-protected) across 14 categories — the original 7
+plus dialect/register, Fidel orthography, Amharic math word problems,
+cultural reasoning, safety/refusal, long-context, and transliteration
+robustness. Headline runs on the held-out set have not happened yet.
 
 This is a **pilot**, not a finished benchmark. The 20 public dev tasks exist
-so anyone can inspect the format, scoring, and methodology. **No model
-rankings are published yet**, and scores from the dev set alone must never be
-quoted as a ranking.
+so anyone can inspect the format, scoring, and methodology. Wave-1 pilot results on the dev set are published below; scores from the
+dev set alone must never be quoted as a ranking.
 
 ## Results
 
 | Model | Provider | Score | 95% CI | n | Date |
 |---|---|---|---|---|---|
-| _No results yet — pilot in preparation_ | | | | | |
+| Muse Spark 1.3 (dev pilot) | Meta | 0.883 | [0.792, 0.960] | 20 | 2026-12-27 |
 
-Results will be published here and on the leaderboard site only after
-held-out runs with recorded model IDs, prompts, and raw outputs.
+Wave-1 pilot on the 20 public dev tasks only — **not a ranking**. Raw
+outputs and the full run record are in [`results/`](results/WAVE1.md).
+Category scores are on the leaderboard site. Headline rankings will come
+only from the held-out set (in preparation) with recorded model IDs,
+prompts, and raw outputs.
 
 ## Why
 
@@ -87,6 +93,24 @@ python3 eval/run_eval.py --predictions preds.jsonl --json results.json
 You will get per-category means with 95% confidence intervals (Wilson for
 binary scores, bootstrap otherwise), format-failure counts, and per-task
 detail. Dev-set numbers are for format checking, not ranking claims.
+Every run also writes a reproducibility `manifest.json` (dataset and code
+hashes, scorer version, config, timestamps).
+
+Or let the eval engine call the model for you — OpenRouter, HuggingFace
+Inference, Gemini, and Groq adapters are built in (keys from environment
+variables only, temperature 0 by default, raw outputs recorded):
+
+```bash
+python3 eval/run_eval.py --provider mock --model demo   # dry-run, no key
+OPENROUTER_API_KEY=... python3 eval/run_eval.py \
+    --provider openrouter --model <model-id> \
+    --predictions-out preds.jsonl --json results.json \
+    --judge-provider mock --check-contamination
+```
+
+`--judge-provider` adds an LLM-judge rubric pre-screen (human overrides
+win; see `eval/judge.py`), and `--check-contamination` flags n-gram
+overlap against the dev set. Neither replaces human evaluation.
 
 ## Related work
 
@@ -120,8 +144,12 @@ honest pilot labeling.
 ## Roadmap
 
 - **v0.1 (now):** 20 public dev tasks, open scoring, leaderboard site.
-- **v0.2:** held-out set finalized (140 tasks), hash published before runs,
-  first model results with raw outputs.
+- **v0.2 (in progress):** held-out set built (140 tasks, 14 categories,
+  private, hash + canary), eval engine v2 (multi-provider runner, judge
+  rubric, contamination checks, reproducibility manifest), leaderboard
+  platform (category charts, model detail, compare, error gallery).
+  Remaining: second native-speaker review, hash publication, headline
+  held-out runs with raw outputs.
 - **v1.0:** two native reviewers per task, human rubric evaluation on a
   sample, error taxonomy report, rotating held-out tasks.
 
