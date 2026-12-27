@@ -11,6 +11,18 @@
 <meta name="theme-color" content="#0f2a43">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Apply saved theme/language before first paint to avoid a flash. */
+try {
+  var aeTheme = localStorage.getItem("ae-theme");
+  if (aeTheme === "dark" || aeTheme === "light") {
+    document.documentElement.dataset.theme = aeTheme;
+  }
+  if (localStorage.getItem("ae-lang") === "am") {
+    document.documentElement.lang = "am";
+  }
+} catch (e) { /* storage unavailable: fall back to system defaults */ }
+</script>
 </head>
 <body>
 <header class="appbar">
@@ -18,8 +30,13 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" id="tab-leaderboard" aria-controls="panel-leaderboard" aria-selected="true" data-tab="leaderboard" data-i18n="navLeaderboard">Leaderboard</button>
     <button type="button" role="tab" id="tab-categories" aria-controls="panel-categories" aria-selected="false" tabindex="-1" data-tab="categories" data-i18n="navCategories">Categories</button>
+    <button type="button" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare" data-i18n="navCompare">Compare</button>
+    <button type="button" role="tab" id="tab-errors" aria-controls="panel-errors" aria-selected="false" tabindex="-1" data-tab="errors" data-i18n="navErrors">Errors</button>
+    <button type="button" role="tab" id="tab-submit" aria-controls="panel-submit" aria-selected="false" tabindex="-1" data-tab="submit" data-i18n="navSubmit">Submit</button>
+    <button type="button" role="tab" id="tab-api" aria-controls="panel-api" aria-selected="false" tabindex="-1" data-tab="api" data-i18n="navApi">API</button>
     <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about" data-i18n="navAbout">About</button>
   </nav>
+  <button id="btn-theme" class="icon-btn" type="button" aria-label="Theme: auto">◐</button>
   <span class="lang-toggle" role="group" aria-label="Language / ቋንቋ">
     <button id="btn-en" class="active" type="button" aria-pressed="true">English</button>
     <button id="btn-am" type="button" aria-pressed="false">አማርኛ</button>
@@ -28,15 +45,15 @@
 
 <section class="hero" aria-label="AmharicEval">
   <div class="hero-text">
-    <h1>AmharicEval <span class="status-badge" data-i18n="statusBadge">v0.1 pilot — no rankings yet</span></h1>
+    <h1>AmharicEval <span class="status-badge" id="status-badge" data-i18n="statusBadge">v0.1 pilot — no rankings yet</span></h1>
     <p class="tagline" data-i18n="tagline">Measuring how well AI actually understands Amharic.</p>
     <p class="status" data-i18n="status">20 public dev tasks are live for inspection; the 140-task held-out test set is in preparation. Dev scores must never be quoted as a ranking.</p>
   </div>
   <ul class="hero-stats">
-    <li><strong>20</strong><span data-i18n="statDev">public dev tasks</span></li>
+    <li><strong id="stat-dev">20</strong><span data-i18n="statDev">public dev tasks</span></li>
     <li><strong>140</strong><span data-i18n="statHeldout">held-out tasks planned</span></li>
-    <li><strong>7</strong><span data-i18n="statCategories">categories</span></li>
-    <li><strong>0</strong><span data-i18n="statRankings">rankings published</span></li>
+    <li><strong id="stat-categories">7</strong><span data-i18n="statCategories">categories</span></li>
+    <li><strong id="stat-models">0</strong><span data-i18n="statModels">models evaluated</span></li>
   </ul>
 </section>
 
@@ -46,21 +63,65 @@
       <h2 data-i18n="leaderboard">Leaderboard</h2>
       <div class="chips" id="category-chips" role="group" aria-label="Category filter"></div>
     </div>
+    <p class="hint" data-i18n="leaderboardHint">Select a model for its full category breakdown. Tick two models to compare them.</p>
     <div id="leaderboard" aria-live="polite">
       <p class="placeholder" data-i18n="loading">Loading…</p>
     </div>
   </section>
 
   <section class="panel" id="panel-categories" role="tabpanel" aria-labelledby="tab-categories" tabindex="0" hidden>
-    <h2 data-i18n="whatItTests">What it tests</h2>
+    <div class="panel-head">
+      <h2 data-i18n="whatItTests">What it tests</h2>
+      <p class="hint" data-i18n="categoriesHint">Per-category scores for every evaluated model. The whisker shows the 95% confidence interval.</p>
+    </div>
+    <div id="category-chart" aria-live="polite"></div>
     <ul class="categories" id="category-list"></ul>
     <p class="note" data-i18n="priorWork">Tasks are written fresh in Amharic, not translated from English. Prior work — EthioNLP, ProverbEval, EthioBenchmark — is cited in the repository; AmharicEval does not claim to be the first Amharic benchmark.</p>
   </section>
 
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="compareTitle">Compare two models</h2>
+    </div>
+    <div class="compare-controls">
+      <label><span data-i18n="modelA">Model A</span>
+        <select id="compare-a"></select>
+      </label>
+      <button id="compare-swap" class="btn" type="button" data-i18n="swap">⇄ Swap</button>
+      <label><span data-i18n="modelB">Model B</span>
+        <select id="compare-b"></select>
+      </label>
+    </div>
+    <div id="compare-result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="panel-errors" role="tabpanel" aria-labelledby="tab-errors" tabindex="0" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="errorsTitle">Error examples</h2>
+      <div class="chips" id="error-chips" role="group" aria-label="Error category filter"></div>
+    </div>
+    <p class="hint" data-i18n="errorsHint">Real model mistakes, published with the prompt, the expected answer, and what the model actually said.</p>
+    <div id="error-gallery" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="panel-submit" role="tabpanel" aria-labelledby="tab-submit" tabindex="0" hidden>
+    <div class="panel-head"><h2 data-i18n="submitTitle">Submit a model</h2></div>
+    <div id="submit-body"></div>
+  </section>
+
+  <section class="panel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" tabindex="0" hidden>
+    <div class="panel-head"><h2 data-i18n="apiTitle">API &amp; data</h2></div>
+    <div id="api-body"></div>
+  </section>
+
   <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
-    <h2 data-i18n="aboutTitle">About Ananya</h2>
+    <div class="panel-head"><h2 data-i18n="aboutTitle">About Ananya</h2></div>
     <div class="about-grid">
-      <p data-i18n="aboutBody">AmharicEval is built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia, building software phone-only.</p>
+      <div>
+        <p data-i18n="aboutBody">AmharicEval is built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia, building software phone-only.</p>
+        <p data-i18n="aboutMethod">Scoring is fully open: exact match, numeric match, and character n-gram F1, with Wilson or bootstrap 95% confidence intervals. Every published run records the model ID, prompts, and raw outputs.</p>
+        <p data-i18n="aboutLimits">Honest limits: this is a small pilot. Dev-set scores check format and scoring only — they are not a ranking, and no ranking will be published before held-out runs.</p>
+      </div>
       <blockquote class="motto" data-i18n="motto">“My power is built, not inherited.”</blockquote>
     </div>
   </section>
@@ -72,6 +133,15 @@
   <span data-i18n="footerLicense">Code MIT · Data CC BY 4.0</span> ·
   <span data-i18n="footerUpdated">Updated 27 December 2026</span>
 </footer>
+
+<dialog id="model-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <h2 id="dialog-title"></h2>
+    <button id="dialog-close" class="icon-btn dark" type="button" aria-label="Close">✕</button>
+  </div>
+  <div id="dialog-body"></div>
+</dialog>
+
 <script src="app.js"></script>
 </body>
 </html>
