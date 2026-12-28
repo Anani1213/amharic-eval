@@ -13,3 +13,50 @@
 - Overall automated: **0.529, 95% CI [0.350, 0.713], n=20**, format failures 2. Raw: `gemini-3.5-flash-lite-predictions.jsonl`; scores: `gemini-3.5-flash-lite-scores.json`.
 - Categories: translation 0.275, qa 0.333, summarization 0.468, proverbs 0.361, reasoning 1.000, instruction 1.000, code-switching 0.133.
 - Caveat: Gemini answered verbosely with explanations/markdown, which char-ngram F1 and exact-match heavily penalize even when content was correct (e.g. qa-001). Dev pilot only, not a ranking; native human rubric rating pending.
+
+## OpenRouter free models — updated 2026-12-28
+
+- Route: custom.openrouter connector helper, temperature 0, dev prompts verbatim only, no gold. 429s retried with backoff. Models that errored/unavailable are recorded as such, NOT scored 0.
+- Honesty note (2026-12-28): predictions for partial models span 2026-12-27 and 2026-12-28 (daily free quota ~50 calls; per-model 429s and timeouts also occurred, so models were run sequentially, closest-to-complete first, skipping stuck models). Two dev prompts (tr-002 wording, prov-003 distractors) were edited overnight between those dates, so early predictions answered the earlier wording. Completed OpenRouter models were scored with scorer 1.2.0; the published Muse Spark/Gemini numbers used scorer 1.0.0 (see exploratory rescore below) — compare with that caveat. Dev pilot only, n=20, not a ranking.
+
+- `prime-intellect/intellect-4:free` — incomplete/unavailable: 13/20 predictions. Errors: rea-001: HTTP 429; rea-002: HTTP 429. Not scored (unavailable ≠ 0).
+- `~recursive/flint-latest:free` — incomplete/unavailable: 6/20 predictions. Errors: sum-001: HTTP 429. Not scored (unavailable ≠ 0).
+- `recursive/flint-v1.1:free` — incomplete/unavailable: 6/20 predictions. Errors: sum-001: HTTP 429. Not scored (unavailable ≠ 0).
+- `scaledown/toolcall:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 400. Not scored (unavailable ≠ 0).
+- `liquid/lfm-3-1.7b:free` — **0.160**, 95% CI [0.015, 0.350], n=20, format failures 13, scorer 1.2.0 (note: Muse Spark/Gemini published numbers used scorer 1.0.0; see rescore note below). Raw: `lfm-3-1.7b-free-predictions.jsonl`; scores: `lfm-3-1.7b-free-scores.json`. Errors during run: none recorded.
+- `particle-ai/particle-1:free` — incomplete/unavailable: 8/20 predictions. Errors: sum-002: HTTP 429; sum-003: HTTP 429. Not scored (unavailable ≠ 0).
+- `nvidia/nemotron-3.5-super-vl:free` — **0.586**, 95% CI [0.392, 0.773], n=20, format failures 6, scorer 1.2.0 (note: Muse Spark/Gemini published numbers used scorer 1.0.0; see rescore note below). Raw: `nemotron-3.5-super-vl-free-predictions.jsonl`; scores: `nemotron-3.5-super-vl-free-scores.json`. Errors during run: none recorded.
+- `~z-ai/glm-latest:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
+- `z-ai/glm-5.3:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
+- `nvidia/nemotron-3.5-lightning:free` — incomplete/unavailable: 11/20 predictions. Errors: prov-003: HTTP 429; prov-003: timeout; qa-003: timeout. Not scored (unavailable ≠ 0).
+- `nvidia/nemotron-3-ultra-550b-a55b:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
+- `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
+- `google/gemma-4-26b-a4b-it:free` — incomplete/unavailable: 4/20 predictions. Errors: qa-002: HTTP 429. Not scored (unavailable ≠ 0).
+- `google/gemma-4-31b-it:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
+
+## Scoring-fairness rescore — EXPLORATORY, 2026-12-27 (scorer 1.1.0)
+
+Published wave-1 numbers above are unchanged and remain the record.
+This note only reports what the same saved predictions score under
+later scorers, so nothing is silently rescored:
+
+- Scorer 1.1.0 (containment/extraction credit for verbose-but-correct
+  answers, anti-gaming guards; raw exact/char-F1 still reported):
+  Gemini 3.5 Flash-Lite **0.703, 95% CI [0.538, 0.853], n=20 (dev
+  tier)**, format failures 2. Largest repairs: qa-001/qa-002
+  0.000 -> 1.000 (correct sentences, previously exact-match 0),
+  tr-001 0.472 -> 1.000, tr-002 0.103 -> 0.707 (numbered alternatives
+  capped), tr-003 0.250 -> 0.750 (explicit alternative capped),
+  cs-001 0.178 -> 0.750, prov-001/002 0.032/0.050 -> 0.169/0.137
+  (verbose paraphrase still well below concise answers).
+- Muse Spark 1.3 under scorer 1.1.0: **0.833, 95% CI
+  [0.705, 0.935], n=20 (dev tier)** — concise answers are unaffected
+  by the fairness change, as intended.
+- Honesty note: the published scores files predate the scorer-1.0.1
+  audit fixes. Under 1.0.1 (before the fairness change) the same
+  predictions already scored Gemini 0.480 and Muse 0.833, mainly
+  because prov-003 (wrong answer "A", gold "C") had been scored 1.000
+  in the published files and correctly scores 0.000 from 1.0.1 on.
+  So: published 0.529 / 0.883; scorer 1.0.1: 0.480 / 0.833;
+  scorer 1.1.0 exploratory: 0.703 / 0.833. Dev pilot only, n=20,
+  not a ranking; native human rubric rating still pending.
