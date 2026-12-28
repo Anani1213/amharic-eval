@@ -106,7 +106,7 @@ const STRINGS = {
     categoriesHint: "ለእያንዳንዱ ሞዴል የምድብ ውጤቶች። መስመሩ የ95% እምነት ክልልን ያሳያል።",
     priorWork: "ጥያቄዎቹ ከእንግሊዝኛ ሳይተረጎሙ በአማርኛ አዲስ የተጻፉ ናቸው፤ ከቀላል እስከ ባለሙያ ደረጃ። የቀደሙ ሥራዎች — EthioNLP/EthioBenchmark፣ ProverbEval፣ Amharic-MMLU፣ AfroBench — በrepository ውስጥ ተጠቅሰዋል፤ AmharicEval የመጀመሪያው የአማርኛ benchmark እንደሆነ አይናገርም። የምሳሌያዊ አነጋገሮች ቃላት ባህላዊ ናቸው፤ ምንጭ ሲገኝ ተመዝግቧል፣ ካልተገኘም ለተናጋሪ ገምጋሚ ማረጋገጫ በግልጽ ምልክት ተደርጎበታል።",
     aboutTitle: "ስለ አናኒያ",
-    aboutBody: "AmharicEval በአናኒያ ደርጀው ዘውዲኤ የተሠራ ነው፤ በሞጣ፣ ኢትዮጵያ የ11ኛ ክፍል ተማሪ።",
+    aboutBody: "AmharicEval በአናንያ ደርጀው ዘውዴ የተሠራ ነው፤ በሞጣ፣ ኢትዮጵያ የ11ኛ ክፍል ተማሪ።",
     aboutMethod: "ውጤት አሰጣጡ ሙሉ በሙሉ ክፍት ነው፤ exact match፣ numeric match እና character n-gram F1፣ ከWilson ወይም bootstrap 95% እምነት ክልል ጋር። ውጤቶች በተናጠል ደረጃ ይታተማሉ (20 ልምምድ / 140 መደበኛ የተደበቀ / 50 ከባድ/ባለሙያ የተደበቀ)፤ በዝምታ አይደባለቁም። እያንዳንዱ የታተመ ሙከራ የሞዴሉን መለያ፣ ጥያቄዎችን እና ጥሬ መልሶችን ይመዘግባል።",
     aboutLimits: "እውነተኛ ገደብ፤ ይህ ትንሽ ሙከራ ነው። የልምምድ ውጤቶች ቅርጸትንና ውጤት አሰጣጥን ብቻ ይፈትሻሉ — ደረጃ አይደሉም፤ የተደበቁ ሙከራዎች ከመደረጋቸው በፊት ምንም ደረጃ አይታተምም።",
     footerLicense: "ኮድ MIT · ውሂብ CC BY 4.0",
