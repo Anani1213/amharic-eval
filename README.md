@@ -16,12 +16,28 @@ it only producing fluent-looking text?
 
 ## Status: pilot (v0.1)
 
-AmharicEval comprises 160 tasks in total: 20 public development tasks and
-140 held-out test tasks. The held-out set is built and kept private
-(hash-committed, canary-protected) across 14 categories — the original 7
-plus dialect/register, Fidel orthography, Amharic math word problems,
-cultural reasoning, safety/refusal, long-context, and transliteration
-robustness. Headline runs on the held-out set have not happened yet.
+AmharicEval comprises 270 tasks in total: 20 public development tasks and
+250 private held-out tasks. The private set is built and kept private
+(hash-committed, canary-protected) in three tiers that are always reported
+separately: a 140-task standard held-out tier across 14 categories — the
+original 7 plus dialect/register, Fidel orthography, Amharic math word
+problems, cultural reasoning, safety/refusal, long-context, and
+transliteration robustness — a separate 50-task hard/expert tier, and a
+separate 60-task differentiator tier (Ethiopian calendar, Geez numerals, Fidel script, transliteration, register transform, proverb completion (attested wordings only), and dialect identification).
+Headline runs on the private set have not happened yet.
+
+Difficulty follows an easy → medium → hard → expert ladder. The 20 public
+dev tasks are easy (9) and medium (11) only. The 140-task standard private
+tier spans easy (32), medium (84), and hard (24) across 14 categories
+(10 tasks each). The separate 50-task hard/expert tier sits at the top of
+the ladder (all tasks labeled hard, with hard/expert sublabels) and covers
+cultural reasoning, dialect/register, QA, proverbs, Fidel orthography, and
+translation. Difficulty labels are indicative (single rater, no written
+rubric yet). Results are always reported per tier — dev, standard, hard/expert, and
+differentiators each with its own n and 95% CI — never pooled silently.
+
+The site also has a **Try-it demo quiz** so visitors can sample the task
+style interactively; it is a demo, not a scored benchmark run.
 
 This is a **pilot**, not a finished benchmark. The 20 public dev tasks exist
 so anyone can inspect the format, scoring, and methodology. Wave-1 pilot results on the dev set are published below; scores from the
@@ -32,13 +48,16 @@ dev set alone must never be quoted as a ranking.
 | Model | Provider | Score | 95% CI | n | Date |
 |---|---|---|---|---|---|
 | Muse Spark 1.3 (dev pilot) | Meta | 0.883 | [0.792, 0.960] | 20 | 2026-12-27 |
+| Nemotron 3.5 Super VL (free) (dev pilot) | NVIDIA | 0.586 | [0.392, 0.773] | 20 | 2026-12-28 |
 | Gemini 3.5 Flash-Lite (dev pilot) | Google | 0.529 | [0.350, 0.713] | 20 | 2026-12-27 |
+| LFM-3 1.7B (free) (dev pilot) | Liquid AI | 0.160 | [0.015, 0.350] | 20 | 2026-12-28 |
 
 Wave-1 pilot on the 20 public dev tasks only — **not a ranking**. Raw
 outputs and the full run record are in [`results/`](results/WAVE1.md).
 Category scores are on the leaderboard site. Headline rankings will come
-only from the held-out set (in preparation) with recorded model IDs,
-prompts, and raw outputs.
+only from held-out runs on the private set (built and kept private;
+headline runs have not happened yet), reported per tier with recorded
+model IDs, prompts, and raw outputs.
 
 ## Why
 
@@ -126,13 +145,20 @@ does not claim to be. It builds on and cites prior work including:
   Tigrinya, Ge'ez, and English
   ([paper](https://arxiv.org/pdf/2411.05049),
   [code](https://github.com/EthioNLP/EthioProverbEval)).
+- **Amharic-MMLU** — a machine-translated adaptation of MMLU into Amharic
+  for academic-knowledge evaluation.
 - Related multilingual work includes AfroBench
   ([paper](https://arxiv.org/html/2311.07978v5)), IrokoBench, Belebele,
   and FLORES.
 
 AmharicEval's narrow contribution is a small, fresh, native-written task set
 focused on everyday Amharic understanding, with fully open scoring code and
-honest pilot labeling.
+honest pilot labeling. To our knowledge, the differentiator categories
+above (Ethiopian calendar, Geez numerals, Fidel script, transliteration, register transform, proverb completion (attested wordings only), and dialect identification) are not in the published task lists of EthioBenchmark,
+AfroBench, ProverbEval, or Amharic-MMLU as standalone tasks — with the
+exception that proverb completion overlaps ProverbEval's fill-in-the-blank
+task, which came first and covers proverbs far more deeply. This is a
+"not in published task lists" observation, not a claim of being first.
 
 ## Methodology and limitations
 
@@ -145,8 +171,9 @@ honest pilot labeling.
 ## Roadmap
 
 - **v0.1 (now):** 20 public dev tasks, open scoring, leaderboard site.
-- **v0.2 (in progress):** held-out set built (140 tasks, 14 categories,
-  private, hash + canary), eval engine v2 (multi-provider runner, judge
+- **v0.2 (in progress):** private set built (250 tasks: 140 standard
+  held-out across 14 categories + 50 hard/expert tier + 60 differentiators, private, hash +
+  canary; tiers reported separately, never pooled silently), eval engine v2 (multi-provider runner, judge
   rubric, contamination checks, reproducibility manifest), leaderboard
   platform (category charts, model detail, compare, error gallery).
   Remaining: second native-speaker review, hash publication, headline
@@ -174,6 +201,14 @@ Code: [MIT](LICENSE). Original dataset tasks: [CC BY 4.0](LICENSE-DATA).
 Traditional proverbs are shared cultural heritage; the data license covers
 the original task wording, prompts, and gold explanations.
 
+**Attested-proverb sourcing policy:** proverb and idiom tasks use
+traditional wordings, not invented ones. Each held-out proverb task records
+an attestation URL in its source field where one was found (searched
+2026-12-27); wordings not found online are explicitly flagged in the source
+field as needing native-reviewer confirmation, and one unattested wording
+was replaced with an attested proverb. See
+[docs/limitations.md](docs/limitations.md).
+
 ## About and contact
 
 Built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia.
@@ -186,8 +221,9 @@ feedback are welcome once the repository is public.
 ## በአማርኛ በአጭሩ
 
 AmharicEval የAI ሞዴሎች አማርኛን በእርግጥ ምን ያህል እንደሚረዱ የሚለካ ክፍት የሙከራ
-benchmark ነው። AmharicEval v0.1 comprises 160 planned tasks in total: 20
-public development tasks and 140 held-out test tasks that are not yet public.
+benchmark ነው። በጠቅላላው 270 ጥያቄዎች አሉት፤ 20 የተለቀቁ የልምምድ ጥያቄዎች እና
+250 የተደበቁ ጥያቄዎች (140 መደበኛ + 50 ከባድ/ባለሙያ ደረጃ + 60 ልዩ-ባህሪ ደረጃ)። የተደበቁት አልተለቀቁም፤
+ውጤቶቻቸውም በተናጠል ደረጃ ይታተማሉ።
 ጥያቄዎቹ ከእንግሊዝኛ ሳይተረጎሙ በአማርኛ አዲስ የተጻፉ ናቸው፤ ትርጉም፣ ጥያቄና መልስ፣
 ማጠቃለያ፣ ምሳሌያዊ አነጋገሮች፣ አመክንዮ፣ መመሪያ መከተል እና የቋንቋ መቀላቀልን ይፈትናሉ።
 ገና የሞዴል ደረጃ አልታተመም፤ የ20ቱ የልምምድ ጥያቄዎች ውጤት ለደረጃ መጥቀስ አይገባም።
