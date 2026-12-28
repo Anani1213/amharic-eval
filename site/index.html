@@ -48,13 +48,13 @@ try {
   <div class="hero-text">
     <h1>AmharicEval <span class="status-badge" id="status-badge" data-i18n="statusBadge">v0.1 pilot — no rankings yet</span></h1>
     <p class="tagline" data-i18n="tagline">Measuring how well AI actually understands Amharic.</p>
-    <p class="status" data-i18n="status">270 tasks in total: 20 public dev tasks are live for inspection; the 250-task private held-out set (140 standard + 50 hard/expert + 60 differentiator tier) is built and kept private, reported per tier. Dev scores must never be quoted as a ranking.</p>
+    <p class="status" data-i18n="status">270 tasks: 20 public dev + 250 private held-out. Dev scores are not a ranking.</p>
   </div>
   <ul class="hero-stats">
-    <li><strong id="stat-dev">20</strong><span data-i18n="statDev">public dev tasks</span></li>
-    <li><strong>250</strong><span data-i18n="statHeldout">private held-out tasks (140 + 50 + 60)</span></li>
-    <li><strong id="stat-categories">7</strong><span data-i18n="statCategories">public dev categories</span></li>
-    <li><strong id="stat-models">0</strong><span data-i18n="statModels">models evaluated</span></li>
+    <li><strong id="stat-dev">20</strong><span data-i18n="statDev">public dev</span></li>
+    <li><strong>250</strong><span data-i18n="statHeldout">private held-out</span></li>
+    <li><strong id="stat-categories">7</strong><span data-i18n="statCategories">categories</span></li>
+    <li><strong id="stat-models">0</strong><span data-i18n="statModels">models</span></li>
   </ul>
 </section>
 
@@ -64,7 +64,7 @@ try {
       <h2 data-i18n="leaderboard">Leaderboard</h2>
       <div class="chips" id="category-chips" role="group" aria-label="Category filter"></div>
     </div>
-    <p class="hint" data-i18n="leaderboardHint">Select a model for its full category breakdown. Tick two models to compare them.</p>
+    <p class="hint" data-i18n="leaderboardHint">Tap a model for details. Tick two to compare.</p>
     <div id="leaderboard" aria-live="polite">
       <p class="placeholder" data-i18n="loading">Loading…</p>
     </div>
@@ -98,7 +98,7 @@ try {
         </div>
         <div id="quiz-final" hidden>
           <p class="quiz-final-score" id="quiz-final-score"></p>
-          <p class="note" data-i18n="quizFinalNote">This was the public dev pilot — not the private held-out set. Models face 250 private tasks (270 in total with the 20 public dev tasks), so your score here is a taste, not a ranking.</p>
+          <p class="note" data-i18n="quizFinalNote">This was the public dev pilot — not the private held-out set. Models face 250 private tasks (270 in total with the 20 public dev), so your score here is a taste, not a ranking.</p>
           <button id="quiz-again" class="btn quiz-primary" type="button" data-i18n="quizRestart">Restart</button>
         </div>
       </div>

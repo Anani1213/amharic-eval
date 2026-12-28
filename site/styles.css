@@ -357,3 +357,35 @@ tbody tr:hover{background:var(--surface-alt)}
 @media (prefers-reduced-motion:reduce){
   .quiz-progress span,.tier-bar span{transition:none;animation:none}
 }
+
+/* compact dashboard v2 */
+.hero{padding:8px var(--pad)}
+.hero h1{font-size:1.35rem}
+.tagline{font-size:.95rem;margin-top:2px}
+.status{font-size:.85rem;margin-top:2px}
+.hero-stats li{padding:5px 10px}
+.hero-stats strong{font-size:1.2rem}
+main{padding-top:8px}
+.panel-head{margin-bottom:4px}
+.hint{margin-bottom:6px;font-size:.85rem}
+#panel-leaderboard{display:flex;flex-direction:column;overflow:hidden}
+#panel-leaderboard[hidden]{display:none}
+#leaderboard{flex:1;min-height:0;display:flex}
+#leaderboard .table-scroll{flex:1;overflow:auto}
+footer{padding:5px var(--pad)}
+@media (max-width:760px){
+ .hero{gap:6px;padding-top:6px}
+ .hero h1{font-size:1.25rem}
+ .hero-stats{grid-template-columns:repeat(4,1fr);gap:6px}
+ .hero-stats li{flex-direction:column;gap:0;padding:4px 6px;text-align:center;align-items:center}
+ .hero-stats strong{font-size:1.05rem}
+ .hero-stats span{font-size:.68rem}
+ .tabs button{padding:4px 10px;font-size:.9rem;min-height:38px}
+ .brand{min-height:38px;font-size:1rem}
+ .lang-toggle button{min-height:38px;padding:4px 10px}
+ .icon-btn{width:38px;height:38px}
+ .panel h2{font-size:1.1rem}
+ .chip{min-height:38px;padding:4px 12px}
+}
+.hero-stats li{min-width:0}
+.hero-stats span{overflow-wrap:anywhere}
