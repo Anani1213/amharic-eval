@@ -46,13 +46,13 @@ button,select{min-height:44px;font-family:inherit;font-size:1rem}
 
 /* ---- sticky compact app bar ---- */
 .appbar{
-  position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;
+  min-width:0;width:100%;position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;
   display:flex;align-items:center;gap:12px;padding:6px var(--pad);
   border-bottom:4px solid var(--amber);
 }
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;
   font-size:1.1rem;color:#fff;text-decoration:none;min-height:44px;white-space:nowrap}
-.tabs{display:flex;gap:4px;margin-inline:auto;background:#ffffff1a;
+.tabs{display:flex;gap:4px;min-width:0;margin-inline:auto;background:#ffffff1a;
   border-radius:999px;padding:3px;overflow-x:auto;scrollbar-width:none;
   -webkit-overflow-scrolling:touch;max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
@@ -68,10 +68,11 @@ button,select{min-height:44px;font-family:inherit;font-size:1rem}
 
 /* ---- compact hero: text left, stats right, one row ---- */
 .hero{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;
+  display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,620px);gap:12px 32px;
   align-items:center;padding:14px var(--pad) 12px;
   background:var(--navy);color:#fff;flex:0 0 auto;
 }
+.hero-text{min-width:0}
 .hero h1{margin:0;font-size:1.9rem;line-height:1.15;display:flex;
   align-items:center;gap:12px;flex-wrap:wrap}
 .status-badge{background:var(--amber);color:#231600;font-size:.82rem;
@@ -79,15 +80,15 @@ button,select{min-height:44px;font-family:inherit;font-size:1rem}
 .tagline{margin:4px 0 0;font-size:1.08rem;color:var(--hero-muted)}
 .status{margin:4px 0 0;color:var(--hero-muted);font-size:.92rem;max-width:95ch}
 .hero-stats{list-style:none;margin:0;padding:0;display:grid;
-  grid-template-columns:repeat(4,minmax(104px,1fr));gap:10px}
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
 .hero-stats li{border:1.5px solid #ffffff55;border-radius:10px;
   padding:7px 12px;display:flex;flex-direction:column}
 .hero-stats strong{font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .hero-stats span{color:var(--hero-muted);font-size:.82rem;line-height:1.3}
 
 /* ---- tab panels: app shell, panel scrolls internally, page never does ---- */
-main{flex:1;min-height:0;width:100%;padding:14px var(--pad) 10px;display:flex}
-.panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+main{flex:1;min-height:0;min-width:0;width:100%;padding:14px var(--pad) 10px;display:flex}
+.panel{flex:1;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;
   scrollbar-width:thin;padding-inline-end:4px}
 .panel h2{margin:0;font-size:1.3rem;border-bottom:3px solid var(--teal-bright);
   padding-bottom:4px;display:inline-block}
@@ -259,7 +260,10 @@ dialog[open]{animation:dialog-in .22s ease both}
   .tabs{order:3;flex-basis:100%;margin:2px 0 0}
   .tabs button{flex:1 0 auto;padding:6px 12px}
   .lang-toggle button{padding:6px 10px}
-  .hero{grid-template-columns:1fr;padding-top:10px;gap:10px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:10px;gap:10px}
+  .hero-stats li{min-width:0}
+  .hero-stats span{overflow-wrap:anywhere}
+  .status-badge{white-space:normal}
   .hero h1{font-size:1.55rem}
   .tagline{font-size:1rem}
   .status{font-size:.88rem}
@@ -310,4 +314,46 @@ tbody tr:hover{background:var(--surface-alt)}
     animation-iteration-count:1!important;transition-duration:.01ms!important;
     scroll-behavior:auto!important}
   .chip:hover,.tabs button:active,.lang-toggle button:active,.chip:active,.btn:active{transform:none}
+}
+
+/* ---- try-it demo quiz ---- */
+.quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start;max-width:1080px}
+.quiz-card,.quiz-tiers{background:var(--surface);border:1.5px solid var(--border-soft);
+  border-radius:12px;padding:14px 16px}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.quiz-score{color:var(--teal)}
+.quiz-progress{height:10px;border-radius:999px;background:var(--border-soft);margin:8px 0 12px;overflow:hidden}
+.quiz-progress span{display:block;height:100%;width:0;border-radius:999px;background:var(--bar-a);
+  transition:width .25s ease}
+.quiz-meta{margin:0 0 8px;display:flex;gap:6px;flex-wrap:wrap}
+.quiz-prompt{margin:0 0 12px;font-size:1.08rem;font-weight:600;overflow-wrap:anywhere}
+.quiz-label{display:block;font-weight:700;margin-bottom:4px}
+#quiz-input{width:100%;min-height:44px;font-family:inherit;font-size:1rem;color:var(--text);
+  background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px}
+#quiz-input:disabled{opacity:.65}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quiz-actions .btn,.quiz-primary{min-height:44px}
+.quiz-primary{background:var(--teal-bright);border-color:var(--teal-bright);color:#fff}
+.quiz-primary:hover{background:var(--teal)}
+.quiz-feedback{margin:10px 0 0;min-height:1.45em;font-weight:600;overflow-wrap:anywhere}
+.quiz-feedback.correct{color:var(--good)}
+.quiz-feedback.close{color:var(--amber-text)}
+.quiz-feedback.wrong{color:var(--bad)}
+.quiz-final-score{margin:4px 0 8px;font-size:1.5rem;font-weight:800}
+.quiz-tiers h3{margin:0 0 10px;font-size:1.02rem}
+.tier-row{display:grid;grid-template-columns:minmax(96px,auto) 1fr 34px;gap:8px;
+  align-items:center;padding:4px 0;font-size:.92rem}
+.tier-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.tier-bar{height:10px;border-radius:999px;background:var(--border-soft);overflow:hidden}
+.tier-bar span{display:block;height:100%;border-radius:999px;background:var(--bar-b);
+  animation:bar-grow .3s ease both;transform-origin:left}
+.tier-row:nth-child(2) .tier-bar span{background:var(--bar-a)}
+.quiz-tiers .hint{margin:8px 0 0}
+@media (max-width:760px){
+  .quiz-layout{grid-template-columns:1fr}
+  .quiz-card,.quiz-tiers{padding:12px 14px}
+  .quiz-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .quiz-progress span,.tier-bar span{transition:none;animation:none}
 }

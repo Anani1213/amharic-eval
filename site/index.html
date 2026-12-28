@@ -6,7 +6,7 @@
 <title>AmharicEval — Measuring how well AI actually understands Amharic</title>
 <meta name="description" content="AmharicEval is an open pilot evaluation of AI models in Amharic: translation, QA, summarization, proverbs, reasoning, instruction following, and code-switching.">
 <meta property="og:title" content="AmharicEval">
-<meta property="og:description" content="Measuring how well AI actually understands Amharic. Open pilot benchmark: 20 public dev tasks, 140 held-out tasks planned.">
+<meta property="og:description" content="Measuring how well AI actually understands Amharic. Open pilot benchmark, 270 tasks: 20 public dev + 250 private held-out (140 standard + 50 hard/expert + 60 differentiator), reported per tier. Not a ranking.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0f2a43">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,6 +29,7 @@ try {
   <a class="brand" href="#leaderboard"><img src="favicon.svg" alt="" width="26" height="26"> AmharicEval</a>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" id="tab-leaderboard" aria-controls="panel-leaderboard" aria-selected="true" data-tab="leaderboard" data-i18n="navLeaderboard">Leaderboard</button>
+    <button type="button" role="tab" id="tab-try" aria-controls="panel-try" aria-selected="false" tabindex="-1" data-tab="try" data-i18n="navTry">Try it</button>
     <button type="button" role="tab" id="tab-categories" aria-controls="panel-categories" aria-selected="false" tabindex="-1" data-tab="categories" data-i18n="navCategories">Categories</button>
     <button type="button" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare" data-i18n="navCompare">Compare</button>
     <button type="button" role="tab" id="tab-errors" aria-controls="panel-errors" aria-selected="false" tabindex="-1" data-tab="errors" data-i18n="navErrors">Errors</button>
@@ -47,12 +48,12 @@ try {
   <div class="hero-text">
     <h1>AmharicEval <span class="status-badge" id="status-badge" data-i18n="statusBadge">v0.1 pilot — no rankings yet</span></h1>
     <p class="tagline" data-i18n="tagline">Measuring how well AI actually understands Amharic.</p>
-    <p class="status" data-i18n="status">20 public dev tasks are live for inspection; the 140-task held-out test set is in preparation. Dev scores must never be quoted as a ranking.</p>
+    <p class="status" data-i18n="status">270 tasks in total: 20 public dev tasks are live for inspection; the 250-task private held-out set (140 standard + 50 hard/expert + 60 differentiator tier) is built and kept private, reported per tier. Dev scores must never be quoted as a ranking.</p>
   </div>
   <ul class="hero-stats">
     <li><strong id="stat-dev">20</strong><span data-i18n="statDev">public dev tasks</span></li>
-    <li><strong>140</strong><span data-i18n="statHeldout">held-out tasks planned</span></li>
-    <li><strong id="stat-categories">7</strong><span data-i18n="statCategories">categories</span></li>
+    <li><strong>250</strong><span data-i18n="statHeldout">private held-out tasks (140 + 50 + 60)</span></li>
+    <li><strong id="stat-categories">7</strong><span data-i18n="statCategories">public dev categories</span></li>
     <li><strong id="stat-models">0</strong><span data-i18n="statModels">models evaluated</span></li>
   </ul>
 </section>
@@ -69,6 +70,49 @@ try {
     </div>
   </section>
 
+  <section class="panel" id="panel-try" role="tabpanel" aria-labelledby="tab-try" tabindex="0" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="tryTitle">Try it yourself</h2>
+      <p class="hint" data-i18n="tryHint">10 questions from the public dev set — the same kind models face, answered by you.</p>
+    </div>
+    <div class="quiz-layout">
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <span id="quiz-progress-text"></span>
+          <span id="quiz-score-text" class="quiz-score"></span>
+        </div>
+        <div class="quiz-progress" id="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Quiz progress">
+          <span id="quiz-progress-fill"></span>
+        </div>
+        <div id="quiz-main">
+          <p class="quiz-meta"><span class="tag" id="quiz-category"></span> <span class="tag" id="quiz-difficulty"></span></p>
+          <p class="quiz-prompt" id="quiz-prompt"></p>
+          <label class="quiz-label" for="quiz-input" data-i18n="quizAnswerLabel">Your answer</label>
+          <input id="quiz-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="quiz-actions">
+            <button id="quiz-check" class="btn quiz-primary" type="button" data-i18n="quizCheck">Check</button>
+            <button id="quiz-next" class="btn" type="button" data-i18n="quizNext" hidden>Next →</button>
+            <button id="quiz-restart" class="btn" type="button" data-i18n="quizRestart">Restart</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div id="quiz-final" hidden>
+          <p class="quiz-final-score" id="quiz-final-score"></p>
+          <p class="note" data-i18n="quizFinalNote">This was the public dev pilot — not the private held-out set. Models face 250 private tasks (270 in total with the 20 public dev tasks), so your score here is a taste, not a ranking.</p>
+          <button id="quiz-again" class="btn quiz-primary" type="button" data-i18n="quizRestart">Restart</button>
+        </div>
+      </div>
+      <aside class="quiz-tiers" aria-label="Task tiers">
+        <h3 data-i18n="tierTitle">What models face — 270 tasks</h3>
+        <div class="tier-row"><span data-i18n="tierDev">Public dev</span><span class="tier-bar"><span style="width:14%"></span></span><strong>20</strong></div>
+        <div class="tier-row"><span data-i18n="tierStandard">Private standard</span><span class="tier-bar"><span style="width:100%"></span></span><strong>140</strong></div>
+        <div class="tier-row"><span data-i18n="tierHard">Private hard / expert</span><span class="tier-bar"><span style="width:36%"></span></span><strong>50</strong></div>
+        <div class="tier-row"><span data-i18n="tierDiff">Private differentiator</span><span class="tier-bar"><span style="width:43%"></span></span><strong>60</strong></div>
+        <p class="hint" data-i18n="tierNote">Private tasks never appear on this site. Only public dev questions are shown here.</p>
+      </aside>
+    </div>
+  </section>
+
   <section class="panel" id="panel-categories" role="tabpanel" aria-labelledby="tab-categories" tabindex="0" hidden>
     <div class="panel-head">
       <h2 data-i18n="whatItTests">What it tests</h2>
@@ -76,7 +120,7 @@ try {
     </div>
     <div id="category-chart" aria-live="polite"></div>
     <ul class="categories" id="category-list"></ul>
-    <p class="note" data-i18n="priorWork">Tasks are written fresh in Amharic, not translated from English. Prior work — EthioNLP, ProverbEval, EthioBenchmark — is cited in the repository; AmharicEval does not claim to be the first Amharic benchmark.</p>
+    <p class="note" data-i18n="priorWork">Tasks are written fresh in Amharic, not translated from English, on an easy-to-expert difficulty ladder. Prior work — EthioNLP/EthioBenchmark, ProverbEval, Amharic-MMLU, AfroBench — is cited in the repository; AmharicEval does not claim to be the first Amharic benchmark. Proverb wordings are traditional and attested where a source was found, or explicitly flagged for native-reviewer confirmation.</p>
   </section>
 
   <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
@@ -119,7 +163,7 @@ try {
     <div class="about-grid">
       <div>
         <p data-i18n="aboutBody">AmharicEval is built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia.</p>
-        <p data-i18n="aboutMethod">Scoring is fully open: exact match, numeric match, and character n-gram F1, with Wilson or bootstrap 95% confidence intervals. Every published run records the model ID, prompts, and raw outputs.</p>
+        <p data-i18n="aboutMethod">Scoring is fully open: exact match, numeric match, and character n-gram F1, with Wilson or bootstrap 95% confidence intervals. Results are reported per tier (20 dev / 140 standard private / 50 hard-expert private), never pooled silently. Every published run records the model ID, prompts, and raw outputs.</p>
         <p data-i18n="aboutLimits">Honest limits: this is a small pilot. Dev-set scores check format and scoring only — they are not a ranking, and no ranking will be published before held-out runs.</p>
       </div>
       <blockquote class="motto" data-i18n="motto">“My power is built, not inherited.”</blockquote>
@@ -142,6 +186,7 @@ try {
   <div id="dialog-body"></div>
 </dialog>
 
+<script src="quiz-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

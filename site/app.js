@@ -12,29 +12,44 @@
 
 const STRINGS = {
   en: {
-    navLeaderboard: "Leaderboard", navCategories: "Categories",
+    navLeaderboard: "Leaderboard", navTry: "Try it", navCategories: "Categories",
+    tryTitle: "Try it yourself",
+    tryHint: "10 questions from the public dev set — the same kind models face, answered by you.",
+    quizAnswerLabel: "Your answer", quizPlaceholder: "Type your answer…",
+    quizCheck: "Check", quizNext: "Next →", quizRestart: "Restart",
+    quizProgress: "Question {n} of {total}", quizScore: "Score {score} / {total}",
+    quizCorrect: "✓ Correct!", quizClose: "◐ Close — half a point.",
+    quizWrong: "✗ Not quite.", quizEmpty: "Type an answer first.",
+    quizExpected: "Expected answer:",
+    quizFinal: "You scored {score} / {total}",
+    quizFinalNote: "This was the public dev pilot — not the private held-out set. Models face 250 private tasks (270 in total with the 20 public dev tasks), so your score here is a taste, not a ranking.",
+    tierTitle: "What models face — 270 tasks",
+    tierDev: "Public dev", tierStandard: "Private standard",
+    tierHard: "Private hard / expert", tierDiff: "Private differentiator",
+    tierNote: "Private tasks never appear on this site. Only public dev questions are shown here.",
+    diffEasy: "Easy", diffMedium: "Medium", diffHard: "Hard", diffExpert: "Expert",
     navCompare: "Compare", navErrors: "Errors", navSubmit: "Submit",
     navApi: "API", navAbout: "About",
     tagline: "Measuring how well AI actually understands Amharic.",
     statusBadge: "v0.1 pilot — no rankings yet",
     statusBadgeResults: "v0.1 pilot — dev results, not a ranking",
-    status: "20 public dev tasks are live for inspection; the 140-task held-out test set is in preparation. Dev scores must never be quoted as a ranking.",
-    statDev: "public dev tasks", statHeldout: "held-out tasks planned",
-    statCategories: "categories", statModels: "models evaluated",
+    status: "270 tasks in total: 20 public dev tasks are live for inspection; the 250-task private held-out set (140 standard + 50 hard/expert + 60 differentiator tier) is built and kept private, reported per tier. Dev scores must never be quoted as a ranking.",
+    statDev: "public dev tasks", statHeldout: "private held-out tasks (140 + 50 + 60)",
+    statCategories: "public dev categories", statModels: "models evaluated",
     leaderboard: "Leaderboard", whatItTests: "What it tests",
     leaderboardHint: "Select a model for its full category breakdown. Tick two models to compare them.",
     categoriesHint: "Per-category scores for every evaluated model. The whisker shows the 95% confidence interval.",
-    priorWork: "Tasks are written fresh in Amharic, not translated from English. Prior work — EthioNLP, ProverbEval, EthioBenchmark — is cited in the repository; AmharicEval does not claim to be the first Amharic benchmark.",
+    priorWork: "Tasks are written fresh in Amharic, not translated from English, on an easy-to-expert difficulty ladder. Prior work — EthioNLP/EthioBenchmark, ProverbEval, Amharic-MMLU, AfroBench — is cited in the repository; AmharicEval does not claim to be the first Amharic benchmark. Proverb wordings are traditional and attested where a source was found, or explicitly flagged for native-reviewer confirmation.",
     aboutTitle: "About Ananya",
     aboutBody: "AmharicEval is built by Ananya Derjew Zewudie, a Grade 11 student in Motta, Ethiopia.",
-    aboutMethod: "Scoring is fully open: exact match, numeric match, and character n-gram F1, with Wilson or bootstrap 95% confidence intervals. Every published run records the model ID, prompts, and raw outputs.",
+    aboutMethod: "Scoring is fully open: exact match, numeric match, and character n-gram F1, with Wilson or bootstrap 95% confidence intervals. Results are reported per tier (20 dev / 140 standard private / 50 hard-expert private), never pooled silently. Every published run records the model ID, prompts, and raw outputs.",
     aboutLimits: "Honest limits: this is a small pilot. Dev-set scores check format and scoring only — they are not a ranking, and no ranking will be published before held-out runs.",
     motto: "“My power is built, not inherited.”",
     footerLicense: "Code MIT · Data CC BY 4.0",
     footerUpdated: "Updated 27 December 2026",
     loading: "Loading…",
     placeholder: "Pilot — results coming. No rankings yet.",
-    placeholderSub: "The first held-out runs will appear here with per-category scores and confidence intervals.",
+    placeholderSub: "Held-out runs will appear here reported per tier (140 standard + 50 hard/expert), with per-category scores and confidence intervals.",
     noCategoryData: "No scores in this category yet.",
     all: "All", devTasks: "dev tasks", overall: "Overall",
     colRank: "Rank", colModel: "Model", colProvider: "Provider",
@@ -62,28 +77,43 @@ const STRINGS = {
     ci95: "95% CI",
   },
   am: {
-    navLeaderboard: "የደረጃ ሰንጠረዥ", navCategories: "ምድቦች",
+    navLeaderboard: "የደረጃ ሰንጠረዥ", navTry: "ሞክረው", navCategories: "ምድቦች",
+    tryTitle: "እራስዎ ይሞክሩ",
+    tryHint: "ከተለቀቀው የልምምድ ስብስብ 10 ጥያቄዎች — ሞዴሎች የሚገጥሟቸው ዓይነት፣ መልሱ የእርስዎ ነው።",
+    quizAnswerLabel: "መልስዎ", quizPlaceholder: "መልስዎን ይጻፉ…",
+    quizCheck: "ፈትሽ", quizNext: "ቀጣይ →", quizRestart: "እንደገና ጀምር",
+    quizProgress: "ጥያቄ {n} ከ{total}", quizScore: "ውጤት {score} / {total}",
+    quizCorrect: "✓ ትክክል ነው!", quizClose: "◐ ቀርቧል — ግማሽ ነጥብ።",
+    quizWrong: "✗ አልተሳካም።", quizEmpty: "መጀመሪያ መልስ ይጻፉ።",
+    quizExpected: "የሚጠበቀው መልስ፦",
+    quizFinal: "ውጤትዎ {score} / {total} ነው",
+    quizFinalNote: "ይህ የተለቀቀው የልምምድ ሙከራ ነው — የተደበቀው ስብስብ አይደለም። ሞዴሎች 250 የተደበቁ ጥያቄዎችን ይገጥማሉ (ከ20ዎቹ የተለቀቁ ጋር በጠቅላላው 270)፤ ስለዚህ እዚህ ያገኙት ውጤት ጣዕም እንጂ ደረጃ አይደለም።",
+    tierTitle: "ሞዴሎች የሚገጥሙት — 270 ጥያቄዎች",
+    tierDev: "የተለቀቀ ልምምድ", tierStandard: "የተደበቀ መደበኛ",
+    tierHard: "የተደበቀ ከባድ / ባለሙያ", tierDiff: "የተደበቀ ልዩ ፈታኝ",
+    tierNote: "የተደበቁ ጥያቄዎች በዚህ ገጽ ላይ ፈጽሞ አይታዩም። እዚህ የሚታዩት የተለቀቁ የልምምድ ጥያቄዎች ብቻ ናቸው።",
+    diffEasy: "ቀላል", diffMedium: "መካከለኛ", diffHard: "ከባድ", diffExpert: "ባለሙያ",
     navCompare: "አወዳድር", navErrors: "ስህተቶች", navSubmit: "አስገባ",
     navApi: "API", navAbout: "ስለ እኔ",
     tagline: "AI አማርኛን በእርግጥ ምን ያህል እንደሚረዳ መለካት።",
     statusBadge: "v0.1 ሙከራ — ገና ደረጃ የለም",
     statusBadgeResults: "v0.1 ሙከራ — የልምምድ ውጤት፣ ደረጃ አይደለም",
-    status: "20 የልምምድ ጥያቄዎች ለፍተሻ ተለቅቀዋል፤ የ140 ጥያቄዎች የተደበቀ የፈተና ስብስብ እየተዘጋጀ ነው። የልምምድ ውጤትን ለደረጃ መጥቀስ አይገባም።",
-    statDev: "የተለቀቁ የልምምድ ጥያቄዎች", statHeldout: "የታቀዱ የተደበቁ ጥያቄዎች",
-    statCategories: "ምድቦች", statModels: "የተፈተኑ ሞዴሎች",
+    status: "በጠቅላላው 270 ጥያቄዎች፤ 20 የልምምድ ጥያቄዎች ለፍተሻ ተለቅቀዋል፤ የ250 ጥያቄዎች የተደበቀ ስብስብ (140 መደበኛ + 50 ከባድ/ባለሙያ + 60 ልዩ) ተገንብቷል፣ private ነው፤ ውጤቶቹ በተናጠል ደረጃ ይታተማሉ። የልምምድ ውጤትን ለደረጃ መጥቀስ አይገባም።",
+    statDev: "የተለቀቁ የልምምድ ጥያቄዎች", statHeldout: "የተደበቁ ጥያቄዎች (140 + 50 + 60)",
+    statCategories: "የልምምድ ምድቦች", statModels: "የተፈተኑ ሞዴሎች",
     leaderboard: "የደረጃ ሰንጠረዥ", whatItTests: "ምን ይፈትናል",
     leaderboardHint: "ሙሉ የምድብ ዝርዝሩን ለማየት ሞዴል ይምረጡ። ለማወዳደር ሁለት ሞዴሎችን ምልክት ያድርጉ።",
     categoriesHint: "ለእያንዳንዱ ሞዴል የምድብ ውጤቶች። መስመሩ የ95% እምነት ክልልን ያሳያል።",
-    priorWork: "ጥያቄዎቹ ከእንግሊዝኛ ሳይተረጎሙ በአማርኛ አዲስ የተጻፉ ናቸው። የቀደሙ ሥራዎች — EthioNLP፣ ProverbEval፣ EthioBenchmark — በrepository ውስጥ ተጠቅሰዋል፤ AmharicEval የመጀመሪያው የአማርኛ benchmark እንደሆነ አይናገርም።",
+    priorWork: "ጥያቄዎቹ ከእንግሊዝኛ ሳይተረጎሙ በአማርኛ አዲስ የተጻፉ ናቸው፤ ከቀላል እስከ ባለሙያ ደረጃ። የቀደሙ ሥራዎች — EthioNLP/EthioBenchmark፣ ProverbEval፣ Amharic-MMLU፣ AfroBench — በrepository ውስጥ ተጠቅሰዋል፤ AmharicEval የመጀመሪያው የአማርኛ benchmark እንደሆነ አይናገርም። የምሳሌያዊ አነጋገሮች ቃላት ባህላዊ ናቸው፤ ምንጭ ሲገኝ ተመዝግቧል፣ ካልተገኘም ለተናጋሪ ገምጋሚ ማረጋገጫ በግልጽ ምልክት ተደርጎበታል።",
     aboutTitle: "ስለ አናኒያ",
     aboutBody: "AmharicEval በአናኒያ ደርጀው ዘውዲኤ የተሠራ ነው፤ በሞጣ፣ ኢትዮጵያ የ11ኛ ክፍል ተማሪ።",
-    aboutMethod: "ውጤት አሰጣጡ ሙሉ በሙሉ ክፍት ነው፤ exact match፣ numeric match እና character n-gram F1፣ ከWilson ወይም bootstrap 95% እምነት ክልል ጋር። እያንዳንዱ የታተመ ሙከራ የሞዴሉን መለያ፣ ጥያቄዎችን እና ጥሬ መልሶችን ይመዘግባል።",
+    aboutMethod: "ውጤት አሰጣጡ ሙሉ በሙሉ ክፍት ነው፤ exact match፣ numeric match እና character n-gram F1፣ ከWilson ወይም bootstrap 95% እምነት ክልል ጋር። ውጤቶች በተናጠል ደረጃ ይታተማሉ (20 ልምምድ / 140 መደበኛ የተደበቀ / 50 ከባድ/ባለሙያ የተደበቀ)፤ በዝምታ አይደባለቁም። እያንዳንዱ የታተመ ሙከራ የሞዴሉን መለያ፣ ጥያቄዎችን እና ጥሬ መልሶችን ይመዘግባል።",
     aboutLimits: "እውነተኛ ገደብ፤ ይህ ትንሽ ሙከራ ነው። የልምምድ ውጤቶች ቅርጸትንና ውጤት አሰጣጥን ብቻ ይፈትሻሉ — ደረጃ አይደሉም፤ የተደበቁ ሙከራዎች ከመደረጋቸው በፊት ምንም ደረጃ አይታተምም።",
     footerLicense: "ኮድ MIT · ውሂብ CC BY 4.0",
     footerUpdated: "የተዘመነው 27 ዲሴምበር 2026",
     loading: "እየጫነ ነው…",
     placeholder: "ሙከራ — ውጤቶች በቅርቡ ይመጣሉ። ገና ደረጃ የለም።",
-    placeholderSub: "የመጀመሪያዎቹ የተደበቁ ሙከራዎች እዚህ በምድብ ውጤትና በእምነት ክልል ይታያሉ።",
+    placeholderSub: "የተደበቁ ሙከራዎች እዚህ በተናጠል ደረጃ (140 መደበኛ + 50 ከባድ/ባለሙያ)፣ በምድብ ውጤትና በእምነት ክልል ይታያሉ።",
     noCategoryData: "በዚህ ምድብ ገና ውጤት የለም።",
     all: "ሁሉም", devTasks: "የልምምድ ጥያቄዎች", overall: "ጠቅላላ",
     colRank: "ደረጃ", colModel: "ሞዴል", colProvider: "አቅራቢ",
@@ -606,7 +636,8 @@ python3 eval/run_eval.py --predictions preds.jsonl --json results.json</pre></di
   <div class="doc-card"><h3>Honesty rules</h3>
     <ul>
       <li>Dev-set numbers check format and scoring — never quote them as a ranking.</li>
-      <li>Rankings publish only after held-out runs (140 tasks, not public).</li>
+      <li>Rankings publish only after held-out runs (270 tasks in total: 20 public dev + 250 private — 140 standard + 50 hard/expert + 60 differentiator — reported per tier, never pooled silently; private tasks are not public).</li>
+      <li>Proverb tasks use traditional, attested wordings: record an attestation URL, or explicitly flag the wording as not found online and needing native-reviewer confirmation. Never invent a proverb.</li>
       <li>Do not train on the dev tasks and then report dev scores.</li>
       <li>Published errors show the prompt, expected answer, and raw model output.</li>
     </ul></div>
@@ -614,7 +645,8 @@ python3 eval/run_eval.py --predictions preds.jsonl --json results.json</pre></di
     <p>Tasks are written fresh in Amharic — never copied or translated from English
     benchmarks. One clear correct answer, honest difficulty and register tags,
     acceptable spelling variants listed (homophones ሀ/ሐ/ኀ, ሰ/ሠ, ጸ/ፀ are folded
-    automatically). See <code>CONTRIBUTING.md</code> in the repository.</p></div>
+    automatically). Tag difficulty on the easy-to-expert ladder. See
+    <code>CONTRIBUTING.md</code> in the repository.</p></div>
 </div>`,
     api: `
 <div class="doc-grid">
@@ -680,14 +712,16 @@ python3 eval/run_eval.py --predictions preds.jsonl --json results.json</pre></di
   <div class="doc-card"><h3>የእውነት ሕጎች</h3>
     <ul>
       <li>የልምምድ ቁጥሮች ቅርጸትንና ውጤት አሰጣጥን ይፈትሻሉ — እንደ ደረጃ ፈጽሞ አይጥቀሷቸው።</li>
-      <li>ደረጃ የሚታተመው ከተደበቁ ሙከራዎች (140 ጥያቄዎች፣ ያልተለቀቁ) በኋላ ብቻ ነው።</li>
+      <li>ደረጃ የሚታተመው ከተደበቁ ሙከራዎች በኋላ ብቻ ነው (በጠቅላላው 270 ጥያቄዎች፦ 20 የተለቀቁ + 250 የተደበቁ — 140 መደበኛ + 50 ከባድ/ባለሙያ + 60 ልዩ — በተናጠል ደረጃ፣ በዝምታ ሳይደባለቁ፤ የተደበቁት አልተለቀቁም)።</li>
+      <li>የምሳሌያዊ አነጋገር ጥያቄዎች ባህላዊ፣ የተመሰከረላቸውን ቃላት ይጠቀማሉ፤ የምንጭ አገናኝ ይመዝግቡ፣ ወይም ቃሉ በመስመር ላይ እንዳልተገኘና የተናጋሪ ገምጋሚ ማረጋገጫ እንደሚያስፈልገው በግልጽ ምልክት ያድርጉ። ምሳሌያዊ አነጋገር ፈጽሞ አይፍጠሩ።</li>
       <li>በልምምድ ጥያቄዎች ላይ አሰልጥነው የልምምድ ውጤት አያቅርቡ።</li>
       <li>የሚታተሙ ስህተቶች ጥያቄውን፣ የሚጠበቀውን መልስና ጥሬ የሞዴል መልስን ያሳያሉ።</li>
     </ul></div>
   <div class="doc-card wide"><h3>አዲስ ጥያቄ ይጠቁሙ</h3>
     <p>ጥያቄዎች በአማርኛ አዲስ ይጻፋሉ — ከእንግሊዝኛ benchmark ፈጽሞ አይገለበጡም፣ አይተረጎሙም።
-    አንድ ግልጽ ትክክለኛ መልስ፣ እውነተኛ የችግርና የአክብሮት ደረጃ፣ ተቀባይነት ያላቸው የፊደል
-    ልዩነቶች ተዘርዝረው (ሀ/ሐ/ኀ፣ ሰ/ሠ፣ ጸ/ፀ በራስ-ሰር ይጣመራሉ)። በrepository ውስጥ
+    አንድ ግልጽ ትክክለኛ መልስ፣ ከቀላል እስከ ባለሙያ ያለ እውነተኛ የችግር ደረጃና የአክብሮት
+    ደረጃ፣ ተቀባይነት ያላቸው የፊደል ልዩነቶች ተዘርዝረው (ሀ/ሐ/ኀ፣ ሰ/ሠ፣ ጸ/ፀ በራስ-ሰር
+    ይጣመራሉ)። በrepository ውስጥ
     <code>CONTRIBUTING.md</code>ን ይመልከቱ።</p></div>
 </div>`,
     api: `
@@ -742,6 +776,164 @@ function renderDocs() {
   });
 }
 
+/* ---------- try-it demo quiz (public dev questions only) ---------- */
+const QUIZ = (typeof QUIZ_QUESTIONS !== "undefined" && Array.isArray(QUIZ_QUESTIONS))
+  ? QUIZ_QUESTIONS : [];
+let quizIndex = 0, quizScore = 0, quizVerdict = null, quizDone = false;
+function quizFmt(key, vars) {
+  return t(key).replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
+}
+function quizNum(n) { return Number.isInteger(n) ? String(n) : String(n); }
+/* Fold Ethiopic homophone families (same vowel order) + strip punctuation. */
+function quizNormalize(s) {
+  const families = [
+    ["ሀሁሂሃሄህሆ", "ሐሑሒሓሔሕሖ"], ["ሀሁሂሃሄህሆ", "ኀኁኂኃኄኅኆ"],
+    ["ሰሱሲሳሴስሶ", "ሠሡሢሣሤሥሦ"], ["ጸጹጺጻጼጽጾ", "ፀፁፂፃፄፅፆ"],
+    ["አኡኢኣኤእኦ", "ዐዑዒዓዔዕዖ"],
+  ];
+  let out = String(s || "").toLowerCase();
+  families.forEach(([base, variant]) => {
+    [...variant].forEach((ch, i) => { out = out.split(ch).join([...base][i]); });
+  });
+  return out.replace(/[.,!?;:'"«»()።፣፤፥፦፧፨\-–—/\\]/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+/* Ethiopic numerals ፩–፼ → number, e.g. ፯ = 7, ፷ = 60, ፻፪ = 102. */
+function ethiopicNumber(s) {
+  const ones = "፩፪፫፬፭፮፯፰፱", tens = "፲፳፴፵፶፷፸፹፺";
+  const chars = [...String(s || "").trim()];
+  if (!chars.length || !chars.every((c) => ones.includes(c) || tens.includes(c) || c === "፻" || c === "፼")) return null;
+  let total = 0, current = 0;
+  chars.forEach((c) => {
+    if (ones.includes(c)) current += ones.indexOf(c) + 1;
+    else if (tens.includes(c)) current += (tens.indexOf(c) + 1) * 10;
+    else if (c === "፻") { total += (current || 1) * 100; current = 0; }
+    else { total += (total + current || 1) * 10000; current = 0; }
+  });
+  return total + current;
+}
+function quizNumberOf(s) {
+  const raw = String(s || "").trim();
+  const eth = ethiopicNumber(raw.replace(/\s+/g, ""));
+  if (eth != null) return eth;
+  const m = quizNormalize(raw).match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+function editRatio(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1,
+      dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  }
+  return 1 - dp[a.length][b.length] / Math.max(a.length, b.length, 1);
+}
+function quizJudge(answer, q) {
+  const candidates = [q.gold].concat(q.acceptable || []);
+  const norm = quizNormalize(answer);
+  if (candidates.some((c) => quizNormalize(c) === norm)) return "correct";
+  const goldNum = quizNumberOf(q.gold), ansNum = quizNumberOf(answer);
+  if (goldNum != null && ansNum != null) {
+    if (ansNum === goldNum) return "correct";
+    if (goldNum !== 0 && Math.abs(ansNum - goldNum) / Math.abs(goldNum) <= 0.1) return "close";
+    return "wrong";
+  }
+  const ansTokens = norm.split(" ").filter(Boolean);
+  let best = 0;
+  candidates.forEach((c) => {
+    const goldTokens = quizNormalize(c).split(" ").filter(Boolean);
+    const hits = goldTokens.filter((tok) => ansTokens.includes(tok)).length;
+    const f1 = hits ? (2 * hits) / (ansTokens.length + goldTokens.length) : 0;
+    const ratio = editRatio(norm.replace(/ /g, ""),
+      quizNormalize(c).replace(/ /g, ""));
+    best = Math.max(best, f1, ratio * 0.9, ratio >= 0.5 ? 0.6 : 0);
+  });
+  return best >= 0.6 ? "close" : "wrong";
+}
+function renderQuiz() {
+  if (!QUIZ.length) return;
+  const input = document.getElementById("quiz-input");
+  const typed = input.value;
+  const total = QUIZ.length;
+  const shown = quizDone ? total : quizIndex + (quizVerdict ? 1 : 0);
+  document.getElementById("quiz-progress-text").textContent = quizDone
+    ? quizFmt("quizProgress", { n: total, total })
+    : quizFmt("quizProgress", { n: quizIndex + 1, total });
+  document.getElementById("quiz-score-text").textContent =
+    quizFmt("quizScore", { score: quizNum(quizScore), total });
+  const bar = document.getElementById("quiz-progress");
+  bar.setAttribute("aria-valuemax", String(total));
+  bar.setAttribute("aria-valuenow", String(shown));
+  bar.setAttribute("aria-label", t("tryTitle"));
+  document.getElementById("quiz-progress-fill").style.width =
+    (shown / total * 100) + "%";
+  document.getElementById("quiz-main").hidden = quizDone;
+  document.getElementById("quiz-final").hidden = !quizDone;
+  if (quizDone) {
+    document.getElementById("quiz-final-score").textContent =
+      quizFmt("quizFinal", { score: quizNum(quizScore), total });
+    return;
+  }
+  const q = QUIZ[quizIndex];
+  document.getElementById("quiz-category").textContent = catLabel(q.category);
+  document.getElementById("quiz-difficulty").textContent =
+    t("diff" + q.difficulty.charAt(0).toUpperCase() + q.difficulty.slice(1));
+  document.getElementById("quiz-prompt").textContent = q.prompt;
+  input.placeholder = t("quizPlaceholder");
+  input.value = typed;
+  input.disabled = !!quizVerdict;
+  document.getElementById("quiz-check").hidden = !!quizVerdict;
+  document.getElementById("quiz-next").hidden = !quizVerdict;
+  const fb = document.getElementById("quiz-feedback");
+  if (!quizVerdict) { fb.textContent = ""; fb.className = "quiz-feedback"; return; }
+  fb.className = "quiz-feedback " + quizVerdict;
+  fb.textContent = t(quizVerdict === "correct" ? "quizCorrect"
+    : quizVerdict === "close" ? "quizClose" : "quizWrong") +
+    " " + t("quizExpected") + " " + q.gold;
+}
+function quizCheck() {
+  const input = document.getElementById("quiz-input");
+  if (quizVerdict || quizDone || !QUIZ.length) return;
+  if (!input.value.trim()) {
+    const fb = document.getElementById("quiz-feedback");
+    fb.className = "quiz-feedback wrong";
+    fb.textContent = t("quizEmpty");
+    input.focus();
+    return;
+  }
+  quizVerdict = quizJudge(input.value, QUIZ[quizIndex]);
+  quizScore += quizVerdict === "correct" ? 1 : quizVerdict === "close" ? 0.5 : 0;
+  renderQuiz();
+  document.getElementById("quiz-next").focus();
+}
+function quizNext() {
+  if (!quizVerdict) return;
+  quizVerdict = null;
+  document.getElementById("quiz-input").value = "";
+  if (quizIndex + 1 >= QUIZ.length) {
+    quizDone = true;
+    renderQuiz();
+    document.getElementById("quiz-again").focus();
+    return;
+  }
+  quizIndex += 1;
+  renderQuiz();
+  document.getElementById("quiz-input").focus();
+}
+function quizRestart() {
+  quizIndex = 0; quizScore = 0; quizVerdict = null; quizDone = false;
+  document.getElementById("quiz-input").value = "";
+  renderQuiz();
+  document.getElementById("quiz-input").focus();
+}
+document.getElementById("quiz-check").addEventListener("click", quizCheck);
+document.getElementById("quiz-next").addEventListener("click", quizNext);
+document.getElementById("quiz-restart").addEventListener("click", quizRestart);
+document.getElementById("quiz-again").addEventListener("click", quizRestart);
+document.getElementById("quiz-input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") { event.preventDefault(); quizCheck(); }
+});
+
 /* ---------- language, theme, tabs ---------- */
 function renderAll() {
   document.getElementById("stat-dev").textContent =
@@ -759,6 +951,7 @@ function renderAll() {
   renderErrorChips();
   renderErrors();
   renderDocs();
+  renderQuiz();
   if (openModelId) openDetail(openModelId);
 }
 function setLanguage(next) {
@@ -809,7 +1002,7 @@ document.getElementById("btn-theme").addEventListener("click", () => {
 });
 
 /* Tabbed app shell: one panel at a time, hash routing, arrow-key support. */
-const TABS = ["leaderboard", "categories", "compare", "errors", "submit", "api", "about"];
+const TABS = ["leaderboard", "try", "categories", "compare", "errors", "submit", "api", "about"];
 function selectTab(name, focus) {
   if (!TABS.includes(name)) name = "leaderboard";
   TABS.forEach((tab) => {
@@ -854,6 +1047,7 @@ document.getElementById("btn-en").addEventListener("click", () => setLanguage("e
 document.getElementById("btn-am").addEventListener("click", () => setLanguage("am"));
 
 applyTheme();
+renderQuiz();
 selectTab(location.hash.replace("#", ""), false);
 fetch("data/results.json")
   .then((res) => res.json())
