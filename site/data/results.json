@@ -2,7 +2,7 @@
   "version": "0.1.0",
   "status": "pilot-wave-1",
   "updated": "2026-12-27",
-  "note": "Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 140-task held-out set is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. Two models evaluated.",
+  "note": "270 tasks in total (20 public dev + 250 private). Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 250-task private set (140 standard held-out + 50 hard/expert + 60 differentiator tier, reported separately) is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. 4 models evaluated (incl. OpenRouter free tier, updated 2026-12-28); unavailable/incomplete free models are listed in results/WAVE1.md, not scored 0.",
   "categories": [
     {
       "id": "translation",
@@ -226,6 +226,200 @@
       "n": 20,
       "date": "2026-12-27",
       "format_failures": 2
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "translation",
+      "score": 0.0663,
+      "ci95": [
+        0.0,
+        0.108
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "qa",
+      "score": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "summarization",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "proverbs",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "reasoning",
+      "score": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "instruction",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "code-switching",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.6576
+      ],
+      "n": 2,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "LFM-3 1.7B (free)",
+      "provider": "Liquid AI",
+      "category": "overall",
+      "score": 0.1599,
+      "ci95": [
+        0.0145,
+        0.35
+      ],
+      "n": 20,
+      "date": "2026-12-28",
+      "format_failures": 13
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "translation",
+      "score": 0.4785,
+      "ci95": [
+        0.0,
+        0.9091
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "qa",
+      "score": 0.8396,
+      "ci95": [
+        0.5189,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "summarization",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "proverbs",
+      "score": 0.3774,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "reasoning",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "instruction",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "code-switching",
+      "score": 0.3128,
+      "ci95": [
+        0.0638,
+        0.5619
+      ],
+      "n": 2,
+      "date": "2026-12-28"
+    },
+    {
+      "model": "Nemotron 3.5 Super VL (free)",
+      "provider": "NVIDIA",
+      "category": "overall",
+      "score": 0.5856,
+      "ci95": [
+        0.3922,
+        0.7735
+      ],
+      "n": 20,
+      "date": "2026-12-28",
+      "format_failures": 6
     }
   ]
 }
