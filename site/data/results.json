@@ -2,7 +2,7 @@
   "version": "0.1.0",
   "status": "pilot-wave-1",
   "updated": "2026-12-27",
-  "note": "270 tasks in total (20 public dev + 250 private). Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 250-task private set (140 standard held-out + 50 hard/expert + 60 differentiator tier, reported separately) is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. 4 models evaluated (incl. OpenRouter free tier, updated 2026-12-28); unavailable/incomplete free models are listed in results/WAVE1.md, not scored 0.",
+  "note": "270 tasks in total (20 public dev + 250 private). Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 250-task private set (140 standard held-out + 50 hard/expert + 60 differentiator tier, reported separately) is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. 6 models evaluated (incl. OpenRouter free tier, updated 2026-12-29); unavailable/incomplete free models are listed in results/WAVE1.md, not scored 0.",
   "categories": [
     {
       "id": "translation",
@@ -325,6 +325,103 @@
       "format_failures": 13
     },
     {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "translation",
+      "score": 0.7969,
+      "ci95": [
+        0.3908,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "qa",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "summarization",
+      "score": 0.6599,
+      "ci95": [
+        0.4274,
+        0.8517
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "proverbs",
+      "score": 0.5684,
+      "ci95": [
+        0.3298,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "reasoning",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "instruction",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "code-switching",
+      "score": 0.3997,
+      "ci95": [
+        0.1209,
+        0.6784
+      ],
+      "n": 2,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Particle-1 (free)",
+      "provider": "Particle AI",
+      "category": "overall",
+      "score": 0.7937,
+      "ci95": [
+        0.6601,
+        0.9089
+      ],
+      "n": 20,
+      "date": "2026-12-29",
+      "format_failures": 1
+    },
+    {
       "model": "Nemotron 3.5 Super VL (free)",
       "provider": "NVIDIA",
       "category": "translation",
@@ -420,6 +517,103 @@
       "n": 20,
       "date": "2026-12-28",
       "format_failures": 6
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "translation",
+      "score": 0.1422,
+      "ci95": [
+        0.0,
+        0.2374
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "qa",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "summarization",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "proverbs",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "reasoning",
+      "score": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "instruction",
+      "score": 0.1667,
+      "ci95": [
+        0.0,
+        0.5
+      ],
+      "n": 3,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "code-switching",
+      "score": 0.0,
+      "ci95": [
+        0.0,
+        0.6576
+      ],
+      "n": 2,
+      "date": "2026-12-29"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (free)",
+      "provider": "NVIDIA",
+      "category": "overall",
+      "score": 0.1463,
+      "ci95": [
+        0.0237,
+        0.2927
+      ],
+      "n": 20,
+      "date": "2026-12-29",
+      "format_failures": 11
     }
   ]
 }
