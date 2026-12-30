@@ -14,14 +14,14 @@
 - Categories: translation 0.275, qa 0.333, summarization 0.468, proverbs 0.361, reasoning 1.000, instruction 1.000, code-switching 0.133.
 - Caveat: Gemini answered verbosely with explanations/markdown, which char-ngram F1 and exact-match heavily penalize even when content was correct (e.g. qa-001). Dev pilot only, not a ranking; native human rubric rating pending.
 
-## OpenRouter free models — updated 2026-12-29
+## OpenRouter free models — updated 2026-12-30
 
 - Route: custom.openrouter connector helper, temperature 0, dev prompts verbatim only, no gold. 429s retried with backoff. Models that errored/unavailable are recorded as such, NOT scored 0.
 
-- Honesty note: predictions for partial models span 2026-12-27 to 2026-12-29 (daily free quota ~50 calls; per-model 429s and timeouts also occurred, so models were run sequentially, closest-to-complete first, skipping stuck models). Two dev prompts (tr-002 wording, prov-003 distractors) were edited overnight 2026-12-27/28, so early predictions answered the earlier wording. Completed OpenRouter models were scored with scorer 1.2.0; the published Muse Spark/Gemini numbers used scorer 1.0.0 (see exploratory rescore below) — compare with that caveat. Dev pilot only, n=20, not a ranking.
+- Honesty note: predictions for partial models span 2026-12-27 to 2026-12-30 (daily free quota ~50 calls; per-model 429s and timeouts also occurred, so models were run sequentially, closest-to-complete first, skipping stuck models). Two dev prompts (tr-002 wording, prov-003 distractors) were edited overnight 2026-12-27/28, so early predictions answered the earlier wording. Completed OpenRouter models were scored with scorer 1.2.0; the published Muse Spark/Gemini numbers used scorer 1.0.0 (see exploratory rescore below) — compare with that caveat. Dev pilot only, n=20, not a ranking.
 
 - `prime-intellect/intellect-4:free` — incomplete/unavailable: 13/20 predictions. Errors: rea-002: HTTP 429. Not scored (unavailable ≠ 0).
-- `~recursive/flint-latest:free` — incomplete/unavailable: 6/20 predictions. Errors: sum-001: timeout. Not scored (unavailable ≠ 0).
+- `~recursive/flint-latest:free` — incomplete/unavailable: 7/20 predictions. Errors: sum-001: timeout; sum-002: timeout. Not scored (unavailable ≠ 0).
 - `recursive/flint-v1.1:free` — incomplete/unavailable: 6/20 predictions. Errors: sum-001: timeout. Not scored (unavailable ≠ 0).
 - `scaledown/toolcall:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 400. Not scored (unavailable ≠ 0).
 - `liquid/lfm-3-1.7b:free` — **0.160**, 95% CI [0.015, 0.350], n=20, format failures 13, scorer 1.2.0 (note: Muse Spark/Gemini published numbers used scorer 1.0.0; see rescore note below). Raw: `lfm-3-1.7b-free-predictions.jsonl`; scores: `lfm-3-1.7b-free-scores.json`. Errors during run: none recorded.
@@ -30,8 +30,8 @@
 - `~z-ai/glm-latest:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
 - `z-ai/glm-5.3:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
 - `nvidia/nemotron-3.5-lightning:free` — **0.146**, 95% CI [0.024, 0.293], n=20, format failures 11, scorer 1.2.0 (note: Muse Spark/Gemini published numbers used scorer 1.0.0; see rescore note below). Raw: `nemotron-3.5-lightning-free-predictions.jsonl`; scores: `nemotron-3.5-lightning-free-scores.json`. Errors during run: ins-002: timeout.
-- `nvidia/nemotron-3-ultra-550b-a55b:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 404. Not scored (unavailable ≠ 0).
-- `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` — incomplete/unavailable: 5/20 predictions. Errors: qa-002: timeout; qa-003: timeout; tr-001: timeout; tr-003: timeout. Not scored (unavailable ≠ 0).
+- `nvidia/nemotron-3-ultra-550b-a55b:free` — **0.686**, 95% CI [0.524, 0.839], n=20, format failures 3, scorer 1.2.0 (note: Muse Spark/Gemini published numbers used scorer 1.0.0; see rescore note below). Raw: `nemotron-3-ultra-550b-a55b-free-predictions.jsonl`; scores: `nemotron-3-ultra-550b-a55b-free-scores.json`. Errors during run: ins-002: HTTP 502.
+- `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` — incomplete/unavailable: 7/20 predictions. Errors: qa-003: timeout; sum-001: timeout; sum-002: timeout. Not scored (unavailable ≠ 0).
 - `google/gemma-4-26b-a4b-it:free` — incomplete/unavailable: 4/20 predictions. Errors: qa-002: HTTP 429. Not scored (unavailable ≠ 0).
 - `google/gemma-4-31b-it:free` — incomplete/unavailable: 0/20 predictions. Errors: tr-001: HTTP 429. Not scored (unavailable ≠ 0).
 
