@@ -2,7 +2,7 @@
   "version": "0.1.0",
   "status": "pilot-wave-1",
   "updated": "2026-12-27",
-  "note": "270 tasks in total (20 public dev + 250 private). Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 250-task private set (140 standard held-out + 50 hard/expert + 60 differentiator tier, reported separately) is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. 7 models evaluated (incl. OpenRouter free tier, updated 2026-12-31); unavailable/incomplete free models are listed in results/WAVE1.md, not scored 0.",
+  "note": "270 tasks in total (20 public dev + 250 private). Wave-1 pilot on the 20 public dev tasks only (n=20). Dev scores are NOT a ranking. The 250-task private set (140 standard held-out + 50 hard/expert + 60 differentiator tier, reported separately) is built and private (hash-committed, canary-protected); headline runs on it have not happened yet. 8 models evaluated (incl. OpenRouter free tier, updated 2027-01-01); unavailable/incomplete free models are listed in results/WAVE1.md, not scored 0.",
   "categories": [
     {
       "id": "translation",
@@ -226,6 +226,103 @@
       "n": 20,
       "date": "2026-12-27",
       "format_failures": 2
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "translation",
+      "score": 0.3872,
+      "ci95": [
+        0.0,
+        0.6239
+      ],
+      "n": 3,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "qa",
+      "score": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ],
+      "n": 3,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "summarization",
+      "score": 0.3677,
+      "ci95": [
+        0.3304,
+        0.4007
+      ],
+      "n": 3,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "proverbs",
+      "score": 0.1809,
+      "ci95": [
+        0.0,
+        0.2857
+      ],
+      "n": 3,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "reasoning",
+      "score": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ],
+      "n": 3,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "instruction",
+      "score": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ],
+      "n": 3,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "code-switching",
+      "score": 0.434,
+      "ci95": [
+        0.3289,
+        0.5391
+      ],
+      "n": 2,
+      "date": "2027-01-01"
+    },
+    {
+      "model": "Flint Latest (free)",
+      "provider": "Recursive",
+      "category": "overall",
+      "score": 0.5338,
+      "ci95": [
+        0.368,
+        0.6983
+      ],
+      "n": 20,
+      "date": "2027-01-01",
+      "format_failures": 6
     },
     {
       "model": "LFM-3 1.7B (free)",
