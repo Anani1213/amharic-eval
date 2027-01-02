@@ -50,11 +50,13 @@ dev set alone must never be quoted as a ranking.
 | Muse Spark 1.3 (dev pilot) | Meta | 0.883 | [0.792, 0.960] | 20 | 2026-12-27 |
 | Particle-1 (free) (dev pilot) | Particle AI | 0.794 | [0.660, 0.909] | 20 | 2026-12-29 |
 | Nemotron 3 Ultra 550B (free) (dev pilot) | NVIDIA | 0.686 | [0.524, 0.839] | 20 | 2026-12-30 |
+| Intellect-4 (free) (dev pilot) | Prime Intellect | 0.666 | [0.494, 0.819] | 20 | 2027-01-02 |
 | Nemotron 3.5 Super VL (free) (dev pilot) | NVIDIA | 0.586 | [0.392, 0.773] | 20 | 2026-12-28 |
 | Flint Latest (free) (dev pilot) | Recursive | 0.534 | [0.368, 0.698] | 20 | 2027-01-01 |
 | Gemini 3.5 Flash-Lite (dev pilot) | Google | 0.529 | [0.350, 0.713] | 20 | 2026-12-27 |
 | LFM-3 1.7B (free) (dev pilot) | Liquid AI | 0.160 | [0.015, 0.350] | 20 | 2026-12-28 |
 | Nemotron 3.5 Lightning (free) (dev pilot) | NVIDIA | 0.146 | [0.024, 0.293] | 20 | 2026-12-29 |
+| Nemotron 3 Nano Omni Reasoning (free) (dev pilot) | NVIDIA | 0.118 | [0.031, 0.239] | 20 | 2027-01-02 |
 
 Wave-1 pilot on the 20 public dev tasks only — **not a ranking**. Raw
 outputs and the full run record are in [`results/`](results/WAVE1.md).
