@@ -1,0 +1,491 @@
+{
+  "dry_run": false,
+  "overall": {
+    "mean": 0.1176,
+    "n": 20,
+    "ci95": [
+      0.031,
+      0.2391
+    ],
+    "ci_method": "bootstrap"
+  },
+  "tiers": {
+    "dev": {
+      "mean": 0.1176,
+      "n": 20,
+      "ci95": [
+        0.031,
+        0.2391
+      ],
+      "ci_method": "bootstrap"
+    }
+  },
+  "categories": {
+    "code-switching": {
+      "mean": 0.2186,
+      "n": 2,
+      "ci95": [
+        0.218,
+        0.2192
+      ],
+      "ci_method": "bootstrap"
+    },
+    "instruction": {
+      "mean": 0.1667,
+      "n": 3,
+      "ci95": [
+        0.0,
+        0.5
+      ],
+      "ci_method": "bootstrap"
+    },
+    "proverbs": {
+      "mean": 0.0,
+      "n": 3,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "ci_method": "wilson"
+    },
+    "qa": {
+      "mean": 0.0,
+      "n": 3,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "ci_method": "wilson"
+    },
+    "reasoning": {
+      "mean": 0.3333,
+      "n": 3,
+      "ci95": [
+        0.0615,
+        0.7923
+      ],
+      "ci_method": "wilson"
+    },
+    "summarization": {
+      "mean": 0.0,
+      "n": 3,
+      "ci95": [
+        0.0,
+        0.5615
+      ],
+      "ci_method": "wilson"
+    },
+    "translation": {
+      "mean": 0.1385,
+      "n": 3,
+      "ci95": [
+        0.1223,
+        0.154
+      ],
+      "ci_method": "bootstrap"
+    }
+  },
+  "format_failures": 9,
+  "missing": [],
+  "tasks": [
+    {
+      "id": "tr-001",
+      "category": "translation",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.1223,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0084,
+      "extracted_char_ngram_f1": 0.1223,
+      "checks": {},
+      "format_failure": false
+    },
+    {
+      "id": "tr-002",
+      "category": "translation",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.1392,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.1392,
+      "extracted_char_ngram_f1": 0.1392,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "tr-003",
+      "category": "translation",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.154,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0278,
+      "extracted_char_ngram_f1": 0.154,
+      "checks": {},
+      "format_failure": false
+    },
+    {
+      "id": "qa-001",
+      "category": "qa",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.0,
+      "scorer": "containment_match",
+      "exact_match": 0.0,
+      "containment_match": 0.8121,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.1313,
+      "extracted_char_ngram_f1": 0.1313,
+      "checks": {
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "qa-002",
+      "category": "qa",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0026,
+      "extracted_char_ngram_f1": 0.0026,
+      "checks": {
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "qa-003",
+      "category": "qa",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.002,
+      "extracted_char_ngram_f1": 0.0058,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "sum-001",
+      "category": "summarization",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0354,
+      "extracted_char_ngram_f1": 0.3696,
+      "checks": {
+        "max_sentences": false,
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "sum-002",
+      "category": "summarization",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.0,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0061,
+      "extracted_char_ngram_f1": 0.0561,
+      "checks": {
+        "max_sentences": false,
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "sum-003",
+      "category": "summarization",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0223,
+      "extracted_char_ngram_f1": 0.2699,
+      "checks": {
+        "max_sentences": false,
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "prov-001",
+      "category": "proverbs",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0037,
+      "extracted_char_ngram_f1": 0.1004,
+      "checks": {
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "prov-002",
+      "category": "proverbs",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 0.0132,
+      "extracted_char_ngram_f1": 0.0923,
+      "checks": {
+        "amharic_only": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "prov-003",
+      "category": "proverbs",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": false,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0,
+      "extracted_char_ngram_f1": 0.0,
+      "checks": {
+        "mcq": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "rea-001",
+      "category": "reasoning",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 1.0,
+      "scorer": "numeric_match",
+      "exact_match": 0.0,
+      "containment_match": 0.7133,
+      "containment_applied": true,
+      "numeric_match": 1.0,
+      "char_ngram_f1": 0.0348,
+      "extracted_char_ngram_f1": 0.7133,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "rea-002",
+      "category": "reasoning",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "numeric_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0069,
+      "extracted_char_ngram_f1": 0.1161,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "rea-003",
+      "category": "reasoning",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.0,
+      "scorer": "numeric_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0209,
+      "extracted_char_ngram_f1": 0.0643,
+      "checks": {
+        "numeric": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "ins-001",
+      "category": "instruction",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": false,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0007,
+      "extracted_char_ngram_f1": 0.0074,
+      "checks": {
+        "repetition": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "ins-002",
+      "category": "instruction",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.0,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": false,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0619,
+      "extracted_char_ngram_f1": 0.1907,
+      "checks": {
+        "sorted_desc": false
+      },
+      "format_failure": true
+    },
+    {
+      "id": "ins-003",
+      "category": "instruction",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.5,
+      "scorer": "exact_match",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": false,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0,
+      "extracted_char_ngram_f1": 0.0,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "cs-001",
+      "category": "code-switching",
+      "tier": "dev",
+      "difficulty": "medium",
+      "score": 0.218,
+      "scorer": "char_ngram_f1+extracted",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.0561,
+      "extracted_char_ngram_f1": 0.218,
+      "checks": {
+        "amharic_only": true
+      },
+      "format_failure": false
+    },
+    {
+      "id": "cs-002",
+      "category": "code-switching",
+      "tier": "dev",
+      "difficulty": "easy",
+      "score": 0.2192,
+      "scorer": "char_ngram_f1",
+      "exact_match": 0.0,
+      "containment_match": 0.0,
+      "containment_applied": true,
+      "numeric_match": 0.0,
+      "char_ngram_f1": 0.2192,
+      "extracted_char_ngram_f1": 0.2192,
+      "checks": {
+        "max_sentences": true,
+        "amharic_only": true
+      },
+      "format_failure": false
+    }
+  ],
+  "manifest": {
+    "manifest_version": 1,
+    "eval_engine_version": "2.1.0",
+    "scorer_version": "1.2.0",
+    "started_utc": "2027-01-02T07:29:54.965169Z",
+    "finished_utc": "2027-01-02T07:29:56.282543Z",
+    "finished_eat": "2027-01-02T10:29:56.282543+03:00",
+    "dataset": {
+      "path": "/home/hatch/workspace/amhariceval/repo/data/dev.jsonl",
+      "sha256": "b20c13cde1d8cc5cfa57e8ad1c47f650a330361cb4a67ce74078f89202fa5259",
+      "bytes": 11627,
+      "n_tasks": 20
+    },
+    "predictions": {
+      "path": "/home/hatch/workspace/amhariceval/repo/results/nemotron-3-nano-omni-30b-a3b-reasoning-free-predictions.jsonl",
+      "sha256": "49785bf5d6a9ddcdc1d9f9f3070e8759e5bbf30766264af367ab6a1521acb22d"
+    },
+    "code_files_sha256": {
+      "run_eval.py": "ace1b33d37562ab7e3da9e8acc888d00352eb41314384c0b7cfe07bfedf785f9",
+      "scorers.py": "6109318c39f1c4e933721e8e8a138d55a7af42e29bdd8300c6eb7f1a0576dd28",
+      "providers.py": "e1c0f86ffe356d6061160a9a7b77ed9e06979138d47a561c801fa57e914c43ab",
+      "judge.py": "b2eb0172bbfebb015134ecaa3613d9aee44fd242a45e383923ce8c56ce23fade",
+      "contamination.py": "95cc927f3ad6a65f2be9c39e9109175e55a9b29764564712a26a8b2619a51789"
+    },
+    "config": {
+      "mode": "predictions",
+      "provider": null,
+      "model": null,
+      "temperature": null,
+      "judge_provider": null,
+      "judge_model": null,
+      "judge_overrides": false,
+      "contamination_check": false,
+      "heldout_supplied": false,
+      "canary_supplied": false
+    },
+    "python_version": "3.12.3",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39"
+  }
+}
